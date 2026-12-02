@@ -1,10 +1,9 @@
-﻿using UnityEngine;
-
-public enum UIRoot
+﻿public enum UIRoot
 {
     None,
     Main,
-    Popup
+    Popup,
+    Full
 }
 
 public enum UIType
@@ -14,7 +13,8 @@ public enum UIType
     SettingUI,
     LoginUI,
     MainUI,
-    TimerUI
+    TimerUI,
+    InfoUI
 }
 
 public static class UIExtension
@@ -108,5 +108,23 @@ public static class UIExtension
     public static void CloseTimerUI(this UIManager uiManager)
     {
         uiManager.CloseUI(UIRoot.Main, UIType.TimerUI);
+    }
+
+    public static InfoUI OpenInfoUI(this UIManager uiManager, string text)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Popup, UIType.InfoUI);
+
+        if (uiBase is InfoUI infoUI)
+        {
+            infoUI.SetInfoText(text);
+            return infoUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseInfoUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Popup, UIType.InfoUI);
     }
 }

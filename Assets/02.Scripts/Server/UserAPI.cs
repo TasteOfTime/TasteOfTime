@@ -7,7 +7,7 @@ public class UserAPI : MonoBehaviour
 {
     private const string BaseURL = "http://localhost:8080/api/users/";
 
-    public async UniTask<string> Register(UserData user)
+    public async UniTask<long> Register(UserData user)
     {
         string json = JsonUtility.ToJson(user);
         byte[] body = Encoding.UTF8.GetBytes(json);
@@ -19,19 +19,11 @@ public class UserAPI : MonoBehaviour
 
             request.SetRequestHeader("Content-Type", "application/json");
 
-            await request.SendWebRequest().ToUniTask();
+            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
 
-            if (request.result == UnityWebRequest.Result.Success)
-            {
-                return request.downloadHandler.text;
-            }
-            else
-            {
-                Debug.LogError(request.error);
-                Debug.LogError(request.downloadHandler.text);
+            await UniTask.WaitUntil(() => operation.isDone);
 
-                throw new System.Exception(request.downloadHandler.text);
-            }
+            return request.responseCode;
         }
     }
 }

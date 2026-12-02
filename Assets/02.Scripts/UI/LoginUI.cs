@@ -44,14 +44,19 @@ public class LoginUI : ViewBase
             nickname = Input_UserID.text
         };
 
-        try
+        long statusCode = await _userAPI.Register(userData);
+
+        if (statusCode == 409)
         {
-            string response = await _userAPI.Register(userData);
-            Debug.Log("성공");
+            UIManager.Inst.OpenInfoUI("이미 사용 중인\n아이디입니다.");
         }
-        catch (Exception e)
+        else if (statusCode >= 200 && statusCode < 300)
         {
-            Debug.LogError($"회원가입 실패: {e.Message}");
+            UIManager.Inst.OpenInfoUI("회원가입이\n완료되었습니다.\n\n로그인을\n해주세요.");
+        }
+        else
+        {
+            UIManager.Inst.OpenInfoUI("서버 오류가\n발생했습니다.");
         }
     }
 

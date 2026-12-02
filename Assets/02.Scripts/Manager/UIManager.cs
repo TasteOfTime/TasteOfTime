@@ -5,6 +5,7 @@ public class UIManager : SingletonBase<UIManager>
 {
     [SerializeField] private Canvas Canvas_Main;
     [SerializeField] private Canvas Canvas_Popup;
+    [SerializeField] private Canvas Canvas_Full;
 
     private Dictionary<UIType, UIBase> _createdUI = new Dictionary<UIType, UIBase>();
     private HashSet<UIType> _activeUI = new HashSet<UIType>();
@@ -82,6 +83,10 @@ public class UIManager : SingletonBase<UIManager>
 
             case UIRoot.Popup:
                 rootTransform = Canvas_Popup.transform;
+                break;
+
+            case UIRoot.Full:
+                rootTransform = Canvas_Full.transform;
                 break;
         }
 
