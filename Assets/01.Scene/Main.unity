@@ -211,6 +211,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2587746999249211704, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 6058818988932813717, guid: c42fb205f9d07b943913cf762e4f6350, type: 2}
+    - target: {fileID: 3743472978934356552, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 3146311712119026279, guid: c42fb205f9d07b943913cf762e4f6350, type: 2}
+    - target: {fileID: 3940799037452867799, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 5480442733287925791, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
       propertyPath: Canvas_Main
       value: 
@@ -259,6 +271,14 @@ PrefabInstance:
       propertyPath: AudioSource_BGM
       value: 
       objectReference: {fileID: 3791431726277596185}
+    - target: {fileID: 7784294959226418495, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
+      propertyPath: m_SortingOrder
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 7784294959226418495, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 8797673931204078845, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
       propertyPath: m_Name
       value: Manager

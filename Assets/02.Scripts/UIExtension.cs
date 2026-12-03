@@ -1,15 +1,20 @@
-﻿using UnityEngine;
-
-public enum UIRoot
+﻿public enum UIRoot
 {
     None,
     Main,
-    Popup
+    Popup,
+    Full
 }
 
 public enum UIType
 {
-    None
+    None,
+    TitleUI,
+    SettingUI,
+    LoginUI,
+    MainUI,
+    TimerUI,
+    InfoUI
 }
 
 public static class UIExtension
@@ -17,5 +22,109 @@ public static class UIExtension
     public static string GetUIPath(this UIManager uiManager, UIRoot root, UIType type)
     {
         return $"Prefabs/UI/{root}/{type}";
+    }
+
+    public static TitleUI OpenTitleUI(this UIManager uiManager)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Main, UIType.TitleUI);
+
+        if (uiBase is TitleUI title)
+        {
+            return title;
+        }
+
+        return null;
+    }
+
+    public static void CloseTitleUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Main, UIType.TitleUI);
+    }
+
+    public static SettingUI OpenSettingUI(this UIManager uiManager, bool isTitle = false)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Main, UIType.SettingUI);
+        
+        if (uiBase is SettingUI settingUI)
+        {
+            settingUI.SetIsTitle(isTitle);
+            return settingUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseSettingUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Main, UIType.SettingUI);
+    }
+
+    public static LoginUI OpenLoginUI(this UIManager uiManager)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Main, UIType.LoginUI);
+
+        if (uiBase is LoginUI loginUI)
+        {
+            return loginUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseLoginUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Main, UIType.LoginUI);
+    }
+
+    public static MainUI OpenMainUI(this UIManager uiManager)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Main, UIType.MainUI);
+
+        if (uiBase is MainUI mainUI)
+        {
+            return mainUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseMainUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Main, UIType.MainUI);
+    }
+
+    public static TimerUI OpenTimerUI(this UIManager uiManager)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Main, UIType.TimerUI);
+
+        if (uiBase is TimerUI timerUI)
+        {
+            return timerUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseTimerUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Main, UIType.TimerUI);
+    }
+
+    public static InfoUI OpenInfoUI(this UIManager uiManager, string text)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Popup, UIType.InfoUI);
+
+        if (uiBase is InfoUI infoUI)
+        {
+            infoUI.SetInfoText(text);
+            return infoUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseInfoUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Popup, UIType.InfoUI);
     }
 }

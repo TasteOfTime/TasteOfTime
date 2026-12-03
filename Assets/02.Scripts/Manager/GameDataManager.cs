@@ -1,5 +1,4 @@
-﻿using NUnit.Framework;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using static GameData;
@@ -22,7 +21,7 @@ public class GameDataManager : SingletonBase<GameDataManager>
 
     public void LoadAllData()
     {
-        
+        LoadData<FoodData>("Food");
     }
 
     private void LoadData<T>(string table) where T : GameDataBase
