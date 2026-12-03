@@ -16,6 +16,7 @@ public class LoginUI : ViewBase
     [SerializeField] private TMP_InputField Input_Password;
 
     private UserAPI _userAPI = new UserAPI();
+    private UserData _userData;
 
     private void Awake()
     {
@@ -23,28 +24,48 @@ public class LoginUI : ViewBase
         Button_Regist.onClick.AddListener(() => OnClickRegist().Forget());
 
         Toggle_AutoLogin.onValueChanged.AddListener(OnAutoLogin);
+
+        _userData = new UserData
+        {
+            userID = "",
+            password = "",
+            nickname = ""
+        };
     }
 
     private async UniTask OnClickLogin()
     {
-        MainUI main = UIManager.Inst.OpenMainUI();
-        main.gameObject.SetActive(false);
+        _userData.userID = Input_UserID.text;
+        _userData.password = Input_Password.text;
 
-        await PanelSwitcher.SwitchTo(main.GetPanelSlide(), Vector2.right, Vector2.right);
+        long statusCode = await _userAPI.Login(_userData);
 
-        UIManager.Inst.CloseLoginUI();
+        if (statusCode == 409)
+        {
+            UIManager.Inst.OpenInfoUI("로그인 정보가\n일치하지 않습니다.");
+        }
+        else if (statusCode >= 200 && statusCode < 300)
+        {
+            MainUI main = UIManager.Inst.OpenMainUI();
+            main.gameObject.SetActive(false);
+
+            await PanelSwitcher.SwitchTo(main.GetPanelSlide(), Vector2.right, Vector2.right);
+
+            UIManager.Inst.CloseLoginUI();
+        }
+        else
+        {
+            UIManager.Inst.OpenInfoUI("서버 오류가\n발생했습니다.");
+        }
     }
 
     private async UniTask OnClickRegist()
     {
-        UserData userData = new UserData
-        {
-            userID = Input_UserID.text,
-            password = Input_Password.text,
-            nickname = Input_UserID.text
-        };
+        _userData.userID = Input_UserID.text;
+        _userData.nickname = Input_UserID.text;
+        _userData.password = Input_Password.text;
 
-        long statusCode = await _userAPI.Register(userData);
+        long statusCode = await _userAPI.Register(_userData);
 
         if (statusCode == 409)
         {

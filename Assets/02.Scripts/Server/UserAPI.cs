@@ -26,4 +26,24 @@ public class UserAPI : MonoBehaviour
             return request.responseCode;
         }
     }
+
+    public async UniTask<long> Login(UserData user)
+    {
+        string json = JsonUtility.ToJson(user);
+        byte[] body = Encoding.UTF8.GetBytes(json);
+
+        using (UnityWebRequest request = new UnityWebRequest(BaseURL + "login", "POST"))
+        {
+            request.uploadHandler = new UploadHandlerRaw(body);
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            request.SetRequestHeader("Content-Type", "application/json");
+
+            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
+
+            await UniTask.WaitUntil(() => operation.isDone);
+
+            return request.responseCode;
+        }
+    }
 }

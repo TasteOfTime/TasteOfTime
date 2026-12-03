@@ -587,7 +587,7 @@ GameObject:
   m_Component:
   - component: {fileID: 444703415510693847}
   m_Layer: 0
-  m_Name: Wheater
+  m_Name: Weather
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
