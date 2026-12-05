@@ -1589,7 +1589,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '10 : 22'
+  m_text: '10:22:30
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 2b6709a831651474a9cbc9fce7fa4eb0, type: 2}
   m_sharedMaterial: {fileID: -3380726052002760700, guid: 2b6709a831651474a9cbc9fce7fa4eb0, type: 2}
@@ -1616,8 +1618,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 77
-  m_fontSizeBase: 77
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2601,6 +2603,7 @@ MonoBehaviour:
   Button_Right: {fileID: 3230245182728916904}
   Image_State: {fileID: 3157281848386778697}
   Text_State: {fileID: 2416653470272925612}
+  Text_TimerTitle: {fileID: 6768872485415638615}
   Text_CurrentTimer: {fileID: 3917607520769050808}
   Button_Start: {fileID: 4218630790384814912}
   Button_End: {fileID: 6167336309339938252}
