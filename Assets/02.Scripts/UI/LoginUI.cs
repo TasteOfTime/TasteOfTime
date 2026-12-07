@@ -1,6 +1,4 @@
 ﻿using Cysharp.Threading.Tasks;
-using System;
-using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,8 +13,11 @@ public class LoginUI : ViewBase
     [SerializeField] private TMP_InputField Input_UserID;
     [SerializeField] private TMP_InputField Input_Password;
 
-    private UserAPI _userAPI = new UserAPI();
+    private UserAPI _userAPI;
+    private TimerAPI _timerAPI;
+
     private UserData _userData;
+    private TimerData _timerData;
 
     private void Awake()
     {
@@ -25,12 +26,16 @@ public class LoginUI : ViewBase
 
         Toggle_AutoLogin.onValueChanged.AddListener(OnAutoLogin);
 
-        _userData = new UserData
-        {
-            userID = "",
-            password = "",
-            nickname = ""
-        };
+        InitAPI();
+    }
+
+    private void InitAPI()
+    {
+        _userAPI = ServiceManager.Inst.GetUserAPI();
+        _timerAPI = ServiceManager.Inst.GetTimerAPI();
+
+        _userData = ServiceManager.Inst.GetUserData();
+        _timerData = ServiceManager.Inst.GetTimerData();
     }
 
     private async UniTask OnClickLogin()
