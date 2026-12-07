@@ -180,6 +180,9 @@ public class TimerUI : ViewBase
         Button_Start.gameObject.SetActive(false);
         Button_End.gameObject.SetActive(true);
 
+        Button_Left.gameObject.SetActive(false);
+        Button_Right.gameObject.SetActive(false);
+
         _timerData.userID = _userData.userID;
         _timerData.type = _states[_currentState].ToString();
         _timerData.start = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss");
@@ -199,6 +202,9 @@ public class TimerUI : ViewBase
 
         Button_Start.gameObject.SetActive(true);
         Button_End.gameObject.SetActive(false);
+
+        Button_Left.gameObject.SetActive(true);
+        Button_Right.gameObject.SetActive(true);
     }
 
     private void UpdateTimerText()
