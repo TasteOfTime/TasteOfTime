@@ -1,6 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
 
-[System.Serializable]
+[Serializable]
 public class UserData
 {
     public string userID;
@@ -8,13 +8,12 @@ public class UserData
     public string nickname;
 }
 
-[System.Serializable]
+[Serializable]
 public class TimerData
 {
-    public int today;
-
-    public float study;
-    public float read;
-    public float work;
-    public float breakTime;
+    public string userID;
+    public string type;
+    public int duration;
+    public string start;
+    public string end;
 }

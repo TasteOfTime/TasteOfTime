@@ -1,0 +1,46 @@
+﻿using Cysharp.Threading.Tasks;
+using System.Text;
+using UnityEngine;
+using UnityEngine.Networking;
+
+public class TimerAPI : MonoBehaviour
+{
+    private const string BaseURL = "http://localhost:8080/api/timer/";
+
+    public async UniTask<long> SaveTimer(TimerData timer)
+    {
+        string json = JsonUtility.ToJson(timer);
+        byte[] body = Encoding.UTF8.GetBytes(json);
+
+        using (UnityWebRequest request = new UnityWebRequest(BaseURL + "save", "POST"))
+        {
+            request.uploadHandler = new UploadHandlerRaw(body);
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            request.SetRequestHeader("Content-Type", "application/json");
+
+            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
+
+            await UniTask.WaitUntil(() => operation.isDone);
+
+            return request.responseCode;
+        }
+    }
+
+    public async UniTask<long> GetTodayTimer(UserData user)
+    {
+        using (UnityWebRequest request = new UnityWebRequest(BaseURL + $"today/{user.userID}", "GET"))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            await request.SendWebRequest();
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                return -1;
+            }
+
+            return long.Parse(request.downloadHandler.text);
+        }
+    }
+}

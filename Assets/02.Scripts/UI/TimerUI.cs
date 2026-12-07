@@ -51,17 +51,26 @@ public class TimerUI : ViewBase
     private float _elapsedTime = 0f;
     private int _second = 0;
 
+    private TimerAPI _timerAPI;
+    private TimerData _timerData;
+    private UserData _userData;
+
     private void Awake()
     {
         Button_Left.onClick.AddListener(OnClickLeft);
         Button_Right.onClick.AddListener(OnClickRight);
         Button_Start.onClick.AddListener(OnClickStart);
         Button_End.onClick.AddListener(OnClickPause);
+
+        _timerAPI = ServiceManager.Inst.GetTimerAPI();
+        _timerData = ServiceManager.Inst.GetTimerData();
+        _userData = ServiceManager.Inst.GetUserData();
     }
 
     private void OnEnable()
     {
         Text_CurrentTimer.text = "00:00:00";
+        UpdateTodayTimer().Forget();
 
         _currentState = 0;
         TimerState state = _states[_currentState];
@@ -165,16 +174,28 @@ public class TimerUI : ViewBase
     private void OnClickStart()
     {
         _isRunning = true;
+        _second = 0;
+        _elapsedTime = 0f;
 
         Button_Start.gameObject.SetActive(false);
         Button_End.gameObject.SetActive(true);
+
+        _timerData.userID = _userData.userID;
+        _timerData.type = _states[_currentState].ToString();
+        _timerData.start = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss");
     }
 
     private void OnClickPause()
     {
         _isRunning = false;
 
-        Text_CurrentTimer.text = "00:00";
+        _timerData.duration = _second;
+        _timerData.end = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss");
+
+        _timerAPI.SaveTimer(_timerData).Forget();
+
+        UpdateTodayTimer().Forget();
+        Text_CurrentTimer.text = "00:00:00";
 
         Button_Start.gameObject.SetActive(true);
         Button_End.gameObject.SetActive(false);
@@ -187,6 +208,20 @@ public class TimerUI : ViewBase
         int seconds = _second % 60;
 
         Text_CurrentTimer.text = $"{hour:00}:{minutes:00}:{seconds:00}";
+    }
+
+    private async UniTask UpdateTodayTimer()
+    {
+        long today = await _timerAPI.GetTodayTimer(_userData);
+
+        if (today >= 0)
+        {
+            int hour = (int)(today / 3600);
+            int minutes = (int)((today % 3600) / 60);
+            int seconds = (int)(today % 60);
+
+            Text_TodayTimer.text = $"{hour:00}:{minutes:00}:{seconds:00}";
+        }
     }
 
     public PanelSlide GetPanelSlide()

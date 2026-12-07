@@ -14,10 +14,8 @@ public class LoginUI : ViewBase
     [SerializeField] private TMP_InputField Input_Password;
 
     private UserAPI _userAPI;
-    private TimerAPI _timerAPI;
 
     private UserData _userData;
-    private TimerData _timerData;
 
     private void Awake()
     {
@@ -32,10 +30,7 @@ public class LoginUI : ViewBase
     private void InitAPI()
     {
         _userAPI = ServiceManager.Inst.GetUserAPI();
-        _timerAPI = ServiceManager.Inst.GetTimerAPI();
-
         _userData = ServiceManager.Inst.GetUserData();
-        _timerData = ServiceManager.Inst.GetTimerData();
     }
 
     private async UniTask OnClickLogin()
