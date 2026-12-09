@@ -17,3 +17,11 @@ public class TimerData
     public string start;
     public string end;
 }
+
+[Serializable]
+public class WeatherData
+{
+    public string city;
+    public string weather;
+    public float temperature;
+}

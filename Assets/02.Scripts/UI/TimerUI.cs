@@ -54,6 +54,7 @@ public class TimerUI : ViewBase
     private TimerAPI _timerAPI;
     private TimerData _timerData;
     private UserData _userData;
+    private WeatherData _weatherData;
 
     private void Awake()
     {
@@ -65,6 +66,7 @@ public class TimerUI : ViewBase
         _timerAPI = ServiceManager.Inst.GetTimerAPI();
         _timerData = ServiceManager.Inst.GetTimerData();
         _userData = ServiceManager.Inst.GetUserData();
+        _weatherData = ServiceManager.Inst.GetWeatherData();
     }
 
     private void OnEnable()

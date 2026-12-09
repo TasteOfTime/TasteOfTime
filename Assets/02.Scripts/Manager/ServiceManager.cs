@@ -4,9 +4,11 @@ public class ServiceManager : SingletonBase<ServiceManager>
 {
     [SerializeField] private UserAPI UserAPI;
     [SerializeField] private TimerAPI TimerAPI;
+    [SerializeField] private WeatherAPI WeatherAPI;
 
     private UserData _userData;
     private TimerData _timerData;
+    private WeatherData _weatherData;
 
     private void Start()
     {
@@ -24,6 +26,13 @@ public class ServiceManager : SingletonBase<ServiceManager>
             duration = 0,
             start = "",
             end = ""
+        };
+
+        _weatherData = new WeatherData
+        {
+            city = "Seoul",
+            weather = "",
+            temperature = 0.0f
         };
     }
 
@@ -45,5 +54,15 @@ public class ServiceManager : SingletonBase<ServiceManager>
     public TimerAPI GetTimerAPI()
     {
         return TimerAPI;
+    }
+
+    public WeatherData GetWeatherData()
+    {
+        return _weatherData;
+    }
+
+    public WeatherAPI GetWeatherAPI()
+    {
+        return WeatherAPI;
     }
 }
