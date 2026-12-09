@@ -52,6 +52,7 @@ public class TimerUI : ViewBase
     private int _second = 0;
 
     private TimerAPI _timerAPI;
+    private WeatherAPI _weatherAPI;
     private TimerData _timerData;
     private UserData _userData;
     private WeatherData _weatherData;
@@ -64,6 +65,7 @@ public class TimerUI : ViewBase
         Button_End.onClick.AddListener(OnClickPause);
 
         _timerAPI = ServiceManager.Inst.GetTimerAPI();
+        _weatherAPI = ServiceManager.Inst.GetWeatherAPI();
         _timerData = ServiceManager.Inst.GetTimerData();
         _userData = ServiceManager.Inst.GetUserData();
         _weatherData = ServiceManager.Inst.GetWeatherData();
@@ -79,6 +81,7 @@ public class TimerUI : ViewBase
 
         SetStateText(state);
         SetStateIcon(state).Forget();
+        SetWeather().Forget();
     }
 
     private void Update()
@@ -230,6 +233,14 @@ public class TimerUI : ViewBase
 
             Text_TodayTimer.text = $"{hour:00}:{minutes:00}:{seconds:00}";
         }
+    }
+
+    private async UniTask SetWeather()
+    {
+        _weatherData = await _weatherAPI.GetWeather(_weatherData.city);
+
+        Text_Wheater.text = $"{_weatherData.temperature}";
+        Image_Wheater.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Weather[{_weatherData.weather}]");
     }
 
     public PanelSlide GetPanelSlide()

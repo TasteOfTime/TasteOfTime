@@ -61,6 +61,11 @@ public class ServiceManager : SingletonBase<ServiceManager>
         return _weatherData;
     }
 
+    public void SetWeatherData(WeatherData weatherData)
+    {
+        _weatherData = weatherData;
+    }
+
     public WeatherAPI GetWeatherAPI()
     {
         return WeatherAPI;
