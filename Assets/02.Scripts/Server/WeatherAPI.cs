@@ -6,9 +6,9 @@ public class WeatherAPI : MonoBehaviour
 {
     private const string BaseURL = "http://localhost:8080/api/weather/";
 
-    public async UniTask<WeatherData> GetWeather(string city)
+    public async UniTask<WeatherData> GetWeather(UserData user)
     {
-        using (UnityWebRequest request = new UnityWebRequest(BaseURL + $"{city}", "GET"))
+        using (UnityWebRequest request = new UnityWebRequest(BaseURL + user.userID, "GET"))
         {
             request.downloadHandler = new DownloadHandlerBuffer();
 

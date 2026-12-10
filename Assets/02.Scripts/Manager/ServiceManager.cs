@@ -30,7 +30,6 @@ public class ServiceManager : SingletonBase<ServiceManager>
 
         _weatherData = new WeatherData
         {
-            city = "Seoul",
             weather = "",
             temperature = 0.0f
         };

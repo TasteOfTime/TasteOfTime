@@ -237,9 +237,9 @@ public class TimerUI : ViewBase
 
     private async UniTask SetWeather()
     {
-        _weatherData = await _weatherAPI.GetWeather(_weatherData.city);
+        _weatherData = await _weatherAPI.GetWeather(_userData);
 
-        Text_Wheater.text = $"{_weatherData.temperature}";
+        Text_Wheater.text = $"{_weatherData.temperature}°";
         Image_Wheater.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Weather[{_weatherData.weather}]");
     }
 

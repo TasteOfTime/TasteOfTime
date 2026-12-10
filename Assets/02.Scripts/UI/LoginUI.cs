@@ -1,6 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.UI;
 
 public class LoginUI : ViewBase
@@ -64,6 +65,26 @@ public class LoginUI : ViewBase
         _userData.userID = Input_UserID.text;
         _userData.nickname = Input_UserID.text;
         _userData.password = Input_Password.text;
+
+        string token = await _userAPI.CreateLocationSession();
+
+        if (string.IsNullOrEmpty(token))
+        {
+            return;
+        }
+
+        string url = $"http://localhost:8080/location.html?token={UnityWebRequest.EscapeURL(token)}";
+        Application.OpenURL(url);
+
+        LocationData location = await _userAPI.WaitForLocation(token);
+
+        if (location == null)
+        {
+            return;
+        }
+
+        _userData.latitude = location.latitude;
+        _userData.longitude = location.longitude;
 
         long statusCode = await _userAPI.Register(_userData);
 
