@@ -1,4 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
+using System;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -45,5 +46,54 @@ public class UserAPI : MonoBehaviour
 
             return request.responseCode;
         }
+    }
+
+    public async UniTask<string> CreateLocationSession()
+    {
+        using (UnityWebRequest request = new UnityWebRequest("http://localhost:8080/api/location/session", "POST"))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            await request.SendWebRequest().ToUniTask();
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                return null;
+            }
+
+            LocationSessionData data = JsonUtility.FromJson<LocationSessionData>(request.downloadHandler.text);
+
+            return data?.token;
+        }
+    }
+
+    public async UniTask<LocationData> WaitForLocation(string token)
+    {
+        string url = "http://localhost:8080/api/location/" + UnityWebRequest.EscapeURL(token);
+
+        DateTime startTime = DateTime.UtcNow;
+
+        while ((DateTime.UtcNow - startTime).TotalSeconds < 60)
+        {
+            using (UnityWebRequest request = UnityWebRequest.Get(url))
+            {
+                await request.SendWebRequest().ToUniTask();
+
+                if (request.responseCode == 200 && request.result == UnityWebRequest.Result.Success)
+                {
+                    return JsonUtility.FromJson<LocationData>(request.downloadHandler.text);
+                }
+
+                if (request.responseCode == 202)
+                {
+                    await UniTask.Delay(1000);
+                    continue;
+                }
+
+                return null;
+            }
+        }
+
+        return null;
     }
 }
