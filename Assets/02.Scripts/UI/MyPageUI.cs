@@ -30,6 +30,9 @@ public class MyPageUI : UIBase
     [SerializeField] private TextMeshProUGUI Text_Break;
     [SerializeField] private Image Image_Break;
 
+    private UserAPI _userAPI;
+    private UserData _userData;
+
     private void Awake()
     {
         Button_Home.onClick.AddListener(() => OnClickHome().Forget());
@@ -37,11 +40,14 @@ public class MyPageUI : UIBase
         Button_Location.onClick.AddListener(OnClickLocation);
         Button_Edit.onClick.AddListener(OnClickEdit);
         Button_Logout.onClick.AddListener(OnClickLogout);
+
+        _userAPI = ServiceManager.Inst.GetUserAPI();
+        _userData = ServiceManager.Inst.GetUserData();
     }
 
     private void OnEnable()
     {
-        
+        Text_Nickname.text = _userData.nickname;
     }
 
     private async UniTask OnClickHome()
@@ -65,7 +71,8 @@ public class MyPageUI : UIBase
 
     private void OnClickEdit()
     {
-
+        UIManager.Inst.OpenNicknameUI();
+        UIManager.Inst.CloseMyPageUI();
     }
 
     private void OnClickLogout()

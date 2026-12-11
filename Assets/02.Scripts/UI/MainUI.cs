@@ -1,5 +1,4 @@
 ﻿using Cysharp.Threading.Tasks;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,7 +8,7 @@ public class MainUI : ViewBase
     [SerializeField] private PanelSlide PanelSlide;
     [SerializeField] private Button Button_MyPage;
     [SerializeField] private Button Button_Timer;
-    [SerializeField] private Button Button_Map;
+    [SerializeField] private Button Button_Friend;
     [SerializeField] private Button Button_Dictionary;
     [SerializeField] private Button Button_Quest;
     [SerializeField] private Button Button_Inventory;
@@ -19,7 +18,7 @@ public class MainUI : ViewBase
     {
         Button_MyPage.onClick.AddListener(() => OnClickMyPage().Forget());
         Button_Timer.onClick.AddListener(() => OnClickTimer().Forget());
-        Button_Map.onClick.AddListener(OnClickMap);
+        Button_Friend.onClick.AddListener(OnClickFriend);
         Button_Dictionary.onClick.AddListener(OnClickDictionary);
         Button_Quest.onClick.AddListener(OnClickQuest);
         Button_Inventory.onClick.AddListener(OnClickInventory);
@@ -44,7 +43,7 @@ public class MainUI : ViewBase
         UIManager.Inst.CloseMainUI();
     }
 
-    private void OnClickMap()
+    private void OnClickFriend()
     {
 
     }

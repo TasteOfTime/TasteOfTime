@@ -44,6 +44,27 @@ public class UserAPI : MonoBehaviour
 
             await UniTask.WaitUntil(() => operation.isDone);
 
+            if (request.responseCode >= 200 && request.responseCode < 300)
+            {
+                UserData response = JsonUtility.FromJson<UserData>(request.downloadHandler.text);
+
+                user.nickname = response.nickname;
+            }
+
+            return request.responseCode;
+        }
+    }
+
+    public async UniTask<long> UpdateUser(UserData user, string nickname)
+    {
+        string url = BaseURL + UnityWebRequest.EscapeURL(user.userID) + "?nickname=" + UnityWebRequest.EscapeURL(nickname);
+
+        using (UnityWebRequest request = new UnityWebRequest(url, "PUT"))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            await request.SendWebRequest().ToUniTask();
+
             return request.responseCode;
         }
     }
