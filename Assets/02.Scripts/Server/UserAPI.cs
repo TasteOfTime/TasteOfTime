@@ -117,4 +117,18 @@ public class UserAPI : MonoBehaviour
 
         return null;
     }
+
+    public async UniTask<long> UpdateLocation(UserData user)
+    {
+        string url = BaseURL + UnityWebRequest.EscapeURL(user.userID) + "/location" + "?latitude=" + user.latitude + "&longitude=" + user.longitude;
+
+        using (UnityWebRequest request = new UnityWebRequest(url, "PUT"))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            await request.SendWebRequest().ToUniTask();
+
+            return request.responseCode;
+        }
+    }
 }

@@ -1,7 +1,9 @@
 ﻿using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.UI;
+using static UnityEditor.FilePathAttribute;
 
 public class MyPageUI : UIBase
 {
@@ -37,7 +39,7 @@ public class MyPageUI : UIBase
     {
         Button_Home.onClick.AddListener(() => OnClickHome().Forget());
         Button_Profile.onClick.AddListener(OnClickProfile);
-        Button_Location.onClick.AddListener(OnClickLocation);
+        Button_Location.onClick.AddListener(() => OnClickLocation().Forget());
         Button_Edit.onClick.AddListener(OnClickEdit);
         Button_Logout.onClick.AddListener(OnClickLogout);
 
@@ -64,9 +66,40 @@ public class MyPageUI : UIBase
 
     }
 
-    private void OnClickLocation()
+    private async UniTask OnClickLocation()
     {
+        string token = await _userAPI.CreateLocationSession();
 
+        if (string.IsNullOrEmpty(token))
+        {
+            UIManager.Inst.OpenInfoUI("위치 요청에 실패했습니다.");
+            return;
+        }
+
+        string url = $"http://localhost:8080/location.html?token={UnityWebRequest.EscapeURL(token)}";
+        Application.OpenURL(url);
+
+        LocationData location = await _userAPI.WaitForLocation(token);
+
+        if (location == null)
+        {
+            UIManager.Inst.OpenInfoUI("위치 정보를 가져오지 못했습니다.");
+            return;
+        }
+
+        _userData.latitude = location.latitude;
+        _userData.longitude = location.longitude;
+
+        long statusCode = await _userAPI.UpdateLocation(_userData);
+
+        if (statusCode >= 200 && statusCode < 300)
+        {
+            UIManager.Inst.OpenInfoUI("위치 수정이 완료되었습니다.");
+        }
+        else
+        {
+            UIManager.Inst.OpenInfoUI("위치 수정에 실패했습니다.");
+        }
     }
 
     private void OnClickEdit()
