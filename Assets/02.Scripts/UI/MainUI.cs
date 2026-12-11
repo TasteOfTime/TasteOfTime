@@ -1,4 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,7 +17,7 @@ public class MainUI : ViewBase
 
     private void Awake()
     {
-        Button_MyPage.onClick.AddListener(OnClickMyPage);
+        Button_MyPage.onClick.AddListener(() => OnClickMyPage().Forget());
         Button_Timer.onClick.AddListener(() => OnClickTimer().Forget());
         Button_Map.onClick.AddListener(OnClickMap);
         Button_Dictionary.onClick.AddListener(OnClickDictionary);
@@ -25,9 +26,13 @@ public class MainUI : ViewBase
         Button_Setting.onClick.AddListener(() => OnClickSetting().Forget());
     }
 
-    private void OnClickMyPage()
+    private async UniTask OnClickMyPage()
     {
+        MyPageUI myPage = UIManager.Inst.OpenMyPageUI();
+        myPage.gameObject.SetActive(false);
 
+        await PanelSwitcher.SwitchTo(myPage.GetPanelSlide(), Vector2.right, Vector2.right);
+        UIManager.Inst.CloseMainUI();
     }
 
     private async UniTask OnClickTimer()
