@@ -114,6 +114,11 @@ public class MyPageUI : UIBase
         title.gameObject.SetActive(false);
 
         PanelSwitcher.SwitchTo(title.GetPanelSlide(), Vector2.right, Vector2.right).Forget();
+
+        PlayerPrefs.DeleteKey("JWT_TOKEN");
+        PlayerPrefs.SetInt("AutoLogin", 0);
+        PlayerPrefs.Save();
+
         UIManager.Inst.CloseMyPageUI();
     }
 

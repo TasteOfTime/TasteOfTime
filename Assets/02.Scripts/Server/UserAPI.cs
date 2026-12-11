@@ -49,9 +49,50 @@ public class UserAPI : MonoBehaviour
                 UserData response = JsonUtility.FromJson<UserData>(request.downloadHandler.text);
 
                 user.nickname = response.nickname;
+                user.token = response.token;
+
+                PlayerPrefs.SetString("JWT_TOKEN", response.token);
+                PlayerPrefs.Save();
             }
 
             return request.responseCode;
+        }
+    }
+
+    public async UniTask<bool> AutoLogin(UserData user)
+    {
+        string token = PlayerPrefs.GetString("JWT_TOKEN", "");
+
+        if (string.IsNullOrEmpty(token))
+        {
+            return false;
+        }
+
+        string json = JsonUtility.ToJson(new AutoLoginData{ token = token });
+
+        byte[] body = Encoding.UTF8.GetBytes(json);
+
+        using (UnityWebRequest request = new UnityWebRequest(BaseURL + "auto-login", "POST"))
+        {
+            request.uploadHandler = new UploadHandlerRaw(body);
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            request.SetRequestHeader("Content-Type", "application/json");
+
+            await request.SendWebRequest().ToUniTask();
+
+            if (request.result != UnityWebRequest.Result.Success || request.responseCode < 200 || request.responseCode >= 300)
+            {
+                return false;
+            }
+
+            UserData response = JsonUtility.FromJson<UserData>(request.downloadHandler.text);
+
+            user.userID = response.userID;
+            user.nickname = response.nickname;
+            user.token = response.token;
+
+            return true;
         }
     }
 

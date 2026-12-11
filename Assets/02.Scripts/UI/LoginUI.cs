@@ -28,6 +28,14 @@ public class LoginUI : ViewBase
         InitAPI();
     }
 
+    private void OnEnable()
+    {
+        Toggle_AutoLogin.isOn = false;
+
+        Input_UserID.text = "";
+        Input_Password.text = "";
+    }
+
     private void InitAPI()
     {
         _userAPI = ServiceManager.Inst.GetUserAPI();
@@ -36,6 +44,17 @@ public class LoginUI : ViewBase
 
     private async UniTask OnClickLogin()
     {
+        if (Toggle_AutoLogin.isOn == true)
+        {
+            PlayerPrefs.SetInt("AutoLogin", 1);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("AutoLogin", 0);
+        }
+
+        PlayerPrefs.Save();
+
         _userData.userID = Input_UserID.text;
         _userData.password = Input_Password.text;
 
