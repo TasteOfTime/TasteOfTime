@@ -12,27 +12,9 @@ public class ServiceManager : SingletonBase<ServiceManager>
 
     private void Start()
     {
-        _userData = new UserData
-        {
-            userID = "",
-            password = "",
-            nickname = ""
-        };
-
-        _timerData = new TimerData
-        {
-            userID = "",
-            type = "",
-            duration = 0,
-            start = "",
-            end = ""
-        };
-
-        _weatherData = new WeatherData
-        {
-            weather = "",
-            temperature = 0.0f
-        };
+        _userData = new UserData();
+        _timerData = new TimerData();
+        _weatherData = new WeatherData();
     }
 
     public UserData GetUserData()
