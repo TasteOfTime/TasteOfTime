@@ -16,7 +16,8 @@ public enum UIType
     TimerUI,
     InfoUI,
     MyPageUI,
-    NicknameUI
+    NicknameUI,
+    DictionaryUI
 }
 
 public static class UIExtension
@@ -155,5 +156,22 @@ public static class UIExtension
     public static void CloseNicknameUI(this UIManager uiManager)
     {
         uiManager.CloseUI(UIRoot.Popup, UIType.NicknameUI);
+    }
+
+    public static DictionaryUI OpenDictionaryUI(this UIManager uiManager)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Full, UIType.DictionaryUI);
+
+        if (uiBase is DictionaryUI dictionaryUI)
+        {
+            return dictionaryUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseDictionaryUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Full, UIType.DictionaryUI);
     }
 }

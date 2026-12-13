@@ -1,0 +1,37 @@
+[
+  {
+    "ID": "Korea_01",
+    "Name": "대한민국",
+    "EnName": "Republic of Korea"
+  },
+  {
+    "ID": "Japan_01",
+    "Name": "일본",
+    "EnName": "Japan"
+  },
+  {
+    "ID": "China_01",
+    "Name": "중국",
+    "EnName": "People's Republic of China"
+  },
+  {
+    "ID": "Austria_01",
+    "Name": "오스트리아",
+    "EnName": "Republic of Austria"
+  },
+  {
+    "ID": "England_01",
+    "Name": "영국",
+    "EnName": "United Kingdom"
+  },
+  {
+    "ID": "France_01",
+    "Name": "프랑스",
+    "EnName": "French Republic"
+  },
+  {
+    "ID": "America_01",
+    "Name": "미국",
+    "EnName": "United States of America"
+  }
+]

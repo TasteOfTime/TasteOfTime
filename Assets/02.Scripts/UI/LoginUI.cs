@@ -23,8 +23,6 @@ public class LoginUI : ViewBase
         Button_Login.onClick.AddListener(() => OnClickLogin().Forget());
         Button_Regist.onClick.AddListener(() => OnClickRegist().Forget());
 
-        Toggle_AutoLogin.onValueChanged.AddListener(OnAutoLogin);
-
         InitAPI();
     }
 
@@ -119,11 +117,6 @@ public class LoginUI : ViewBase
         {
             UIManager.Inst.OpenInfoUI("서버 오류가\n발생했습니다.");
         }
-    }
-
-    private void OnAutoLogin(bool isOn)
-    {
-
     }
 
     public PanelSlide GetPanelSlide()
