@@ -19,7 +19,7 @@ public class MainUI : ViewBase
         Button_MyPage.onClick.AddListener(() => OnClickMyPage().Forget());
         Button_Timer.onClick.AddListener(() => OnClickTimer().Forget());
         Button_Friend.onClick.AddListener(OnClickFriend);
-        Button_Dictionary.onClick.AddListener(OnClickDictionary);
+        Button_Dictionary.onClick.AddListener(() => OnClickDictionary().Forget());
         Button_Quest.onClick.AddListener(OnClickQuest);
         Button_Inventory.onClick.AddListener(OnClickInventory);
         Button_Setting.onClick.AddListener(() => OnClickSetting().Forget());
@@ -48,9 +48,13 @@ public class MainUI : ViewBase
 
     }
 
-    private void OnClickDictionary()
+    private async UniTask OnClickDictionary()
     {
+        DictionaryUI dicationary = UIManager.Inst.OpenDictionaryUI();
+        dicationary.gameObject.SetActive(false);
 
+        await PanelSwitcher.SwitchTo(dicationary.GetPanelSlide(), Vector2.right, Vector2.right);
+        UIManager.Inst.CloseMainUI();
     }
 
     private void OnClickQuest()

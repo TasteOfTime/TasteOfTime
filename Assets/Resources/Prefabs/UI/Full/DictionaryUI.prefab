@@ -267,6 +267,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2306404193091747313}
   - component: {fileID: 6558177174461060618}
+  - component: {fileID: 6724554511483837767}
+  - component: {fileID: 290963656058020864}
   m_Layer: 0
   m_Name: DictionaryUI
   m_TagString: Untagged
@@ -307,6 +309,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e93862d237b6f24428b0c6ee41c25fda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  PanelSlide: {fileID: 290963656058020864}
+  PanelSwitcher: {fileID: 6724554511483837767}
   Parent_Food: {fileID: 1658527705800166170}
   Prefab_Food: {fileID: 0}
   Button_Close: {fileID: 9114229610566604602}
@@ -319,6 +323,37 @@ MonoBehaviour:
   Text_Food: {fileID: 4383352632790782037}
   Text_Description: {fileID: 8288333849929085587}
   GameObject_Description: {fileID: 8160098413337853315}
+--- !u!114 &6724554511483837767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427850217949326578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0b22c5c03b6340459198dee12638211, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Panel_Current: {fileID: 290963656058020864}
+  Speed_Gap: 0.3
+--- !u!114 &290963656058020864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427850217949326578}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dacafb7a6e7d4da4fab9b3c3bb10ee44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Rect_Panel: {fileID: 2306404193091747313}
+  Speed_Duration: 0.3
+  Ease: 9
+  IsPlayOnEnable: 1
+  Dicrection_Enter: {x: 1, y: 0}
 --- !u!1 &1625427325769941343
 GameObject:
   m_ObjectHideFlags: 0
