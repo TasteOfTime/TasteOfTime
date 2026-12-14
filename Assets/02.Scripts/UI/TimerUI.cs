@@ -18,6 +18,7 @@ public class TimerUI : ViewBase
     [Header("패널")]
     [SerializeField] private PanelSlide PanelSlide;
     [SerializeField] private PanelSwitcher PanelSwitcher;
+    [SerializeField] private Button Button_Home;
 
     [Header("사운드")]
     [SerializeField] private Button Button_Prev;
@@ -63,6 +64,7 @@ public class TimerUI : ViewBase
         Button_Right.onClick.AddListener(OnClickRight);
         Button_Start.onClick.AddListener(OnClickStart);
         Button_End.onClick.AddListener(OnClickPause);
+        Button_Home.onClick.AddListener(OnClickHome);
 
         _timerAPI = ServiceManager.Inst.GetTimerAPI();
         _weatherAPI = ServiceManager.Inst.GetWeatherAPI();
@@ -102,6 +104,15 @@ public class TimerUI : ViewBase
 
             UpdateTimerText();
         }
+    }
+
+    private void OnClickHome()
+    {
+        MainUI main = UIManager.Inst.OpenMainUI();
+        main.gameObject.SetActive(false);
+
+        PanelSwitcher.SwitchTo(main.GetPanelSlide(), Vector2.right, Vector2.right).Forget();
+        UIManager.Inst.CloseTimerUI();
     }
 
     private void OnClickRight()

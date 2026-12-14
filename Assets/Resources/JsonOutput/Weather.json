@@ -1,0 +1,226 @@
+[
+  {
+    "ID": "Clear",
+    "Food": [
+      "Food_04",
+      "Food_05",
+      "Food_06",
+      "Food_07",
+      "Food_12",
+      "Food_13",
+      "Food_16",
+      "Food_19",
+      "Food_20",
+      "Food_24",
+      "Food_30",
+      "Food_34",
+      "Food_37",
+      "Food_41",
+      "Food_45",
+      "Food_49",
+      "Food_51",
+      "Food_57",
+      "Food_62",
+      "Food_63",
+      "Food_68",
+      "Food_70"
+    ]
+  },
+  {
+    "ID": "Cloud",
+    "Food": [
+      "Food_01",
+      "Food_02",
+      "Food_07",
+      "Food_09",
+      "Food_11",
+      "Food_13",
+      "Food_16",
+      "Food_18",
+      "Food_25",
+      "Food_28",
+      "Food_29",
+      "Food_31",
+      "Food_35",
+      "Food_40",
+      "Food_43",
+      "Food_46",
+      "Food_50",
+      "Food_52",
+      "Food_59",
+      "Food_64",
+      "Food_67"
+    ]
+  },
+  {
+    "ID": "Fog",
+    "Food": [
+      "Food_02",
+      "Food_08",
+      "Food_11",
+      "Food_14",
+      "Food_17",
+      "Food_21",
+      "Food_23",
+      "Food_26",
+      "Food_27",
+      "Food_33",
+      "Food_38",
+      "Food_40",
+      "Food_42",
+      "Food_46",
+      "Food_48",
+      "Food_53",
+      "Food_60",
+      "Food_65",
+      "Food_69"
+    ]
+  },
+  {
+    "ID": "Rain",
+    "Food": [
+      "Food_03",
+      "Food_05",
+      "Food_06",
+      "Food_07",
+      "Food_15",
+      "Food_17",
+      "Food_21",
+      "Food_22",
+      "Food_23",
+      "Food_25",
+      "Food_27",
+      "Food_32",
+      "Food_33",
+      "Food_36",
+      "Food_39",
+      "Food_44",
+      "Food_53",
+      "Food_54",
+      "Food_56",
+      "Food_61",
+      "Food_65",
+      "Food_66"
+    ]
+  },
+  {
+    "ID": "Sand",
+    "Food": [
+      "Food_02",
+      "Food_08",
+      "Food_11",
+      "Food_14",
+      "Food_17",
+      "Food_21",
+      "Food_23",
+      "Food_26",
+      "Food_27",
+      "Food_33",
+      "Food_38",
+      "Food_40",
+      "Food_42",
+      "Food_46",
+      "Food_48",
+      "Food_53",
+      "Food_60",
+      "Food_65",
+      "Food_69"
+    ]
+  },
+  {
+    "ID": "Snow",
+    "Food": [
+      "Food_01",
+      "Food_03",
+      "Food_09",
+      "Food_10",
+      "Food_15",
+      "Food_18",
+      "Food_26",
+      "Food_29",
+      "Food_32",
+      "Food_33",
+      "Food_38",
+      "Food_42",
+      "Food_47",
+      "Food_50",
+      "Food_55",
+      "Food_56",
+      "Food_58",
+      "Food_65",
+      "Food_69"
+    ]
+  },
+  {
+    "ID": "Thunderstorm",
+    "Food": [
+      "Food_01",
+      "Food_03",
+      "Food_08",
+      "Food_10",
+      "Food_14",
+      "Food_15",
+      "Food_17",
+      "Food_22",
+      "Food_25",
+      "Food_32",
+      "Food_36",
+      "Food_39",
+      "Food_44",
+      "Food_47",
+      "Food_48",
+      "Food_56",
+      "Food_58",
+      "Food_60",
+      "Food_61",
+      "Food_66"
+    ]
+  },
+  {
+    "ID": "Squall",
+    "Food": [
+      "Food_01",
+      "Food_03",
+      "Food_08",
+      "Food_10",
+      "Food_12",
+      "Food_15",
+      "Food_18",
+      "Food_22",
+      "Food_26",
+      "Food_28",
+      "Food_32",
+      "Food_36",
+      "Food_39",
+      "Food_42",
+      "Food_45",
+      "Food_47",
+      "Food_48",
+      "Food_55",
+      "Food_58",
+      "Food_66"
+    ]
+  },
+  {
+    "ID": null,
+    "Food": null
+  },
+  {
+    "ID": null,
+    "Food": null
+  },
+  {
+    "ID": null,
+    "Food": null
+  },
+  {
+    "ID": null,
+    "Food": null
+  },
+  {
+    "ID": null,
+    "Food": [
+      null
+    ]
+  }
+]

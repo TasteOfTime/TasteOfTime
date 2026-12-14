@@ -23,9 +23,15 @@ public class LoginUI : ViewBase
         Button_Login.onClick.AddListener(() => OnClickLogin().Forget());
         Button_Regist.onClick.AddListener(() => OnClickRegist().Forget());
 
-        Toggle_AutoLogin.onValueChanged.AddListener(OnAutoLogin);
-
         InitAPI();
+    }
+
+    private void OnEnable()
+    {
+        Toggle_AutoLogin.isOn = false;
+
+        Input_UserID.text = "";
+        Input_Password.text = "";
     }
 
     private void InitAPI()
@@ -36,6 +42,17 @@ public class LoginUI : ViewBase
 
     private async UniTask OnClickLogin()
     {
+        if (Toggle_AutoLogin.isOn == true)
+        {
+            PlayerPrefs.SetInt("AutoLogin", 1);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("AutoLogin", 0);
+        }
+
+        PlayerPrefs.Save();
+
         _userData.userID = Input_UserID.text;
         _userData.password = Input_Password.text;
 
@@ -100,11 +117,6 @@ public class LoginUI : ViewBase
         {
             UIManager.Inst.OpenInfoUI("서버 오류가\n발생했습니다.");
         }
-    }
-
-    private void OnAutoLogin(bool isOn)
-    {
-
     }
 
     public PanelSlide GetPanelSlide()

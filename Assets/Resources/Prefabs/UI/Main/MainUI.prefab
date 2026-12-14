@@ -199,7 +199,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 675173446, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: 1334872852, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -408,7 +408,7 @@ MonoBehaviour:
   PanelSlide: {fileID: 5816240387172531248}
   Button_MyPage: {fileID: 2813120585531567388}
   Button_Timer: {fileID: 5008645706169498294}
-  Button_Map: {fileID: 4864107880946726253}
+  Button_Friend: {fileID: 4864107880946726253}
   Button_Dictionary: {fileID: 8368431134140378979}
   Button_Quest: {fileID: 712813762489110323}
   Button_Inventory: {fileID: 8768182716867429572}
@@ -509,7 +509,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 208779538, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: -2116400795, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -584,7 +584,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1380391612, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: -1440878122, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -793,7 +793,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 1909496320, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: 32833943, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -868,7 +868,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 765919324, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: 814685419, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1031,7 +1031,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2117115353, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: 276025201, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1508,7 +1508,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2070171288, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
+  m_Sprite: {fileID: -802632000, guid: e2035dd0a1068104c999e8a6f9cccc58, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1666,7 +1666,7 @@ GameObject:
   - component: {fileID: 4864107880946726253}
   - component: {fileID: 5581625628175508259}
   m_Layer: 0
-  m_Name: Map Button
+  m_Name: Friend Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

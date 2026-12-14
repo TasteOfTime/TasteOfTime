@@ -219,6 +219,10 @@ PrefabInstance:
       propertyPath: OutputAudioMixerGroup
       value: 
       objectReference: {fileID: 3146311712119026279, guid: c42fb205f9d07b943913cf762e4f6350, type: 2}
+    - target: {fileID: 3890000117389468235, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 25
+      objectReference: {fileID: 0}
     - target: {fileID: 3940799037452867799, guid: 22fd9e8bf31b12c4e9bf98c4a323191a, type: 3}
       propertyPath: m_AdditionalShaderChannelsFlag
       value: 25

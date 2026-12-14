@@ -8,7 +8,7 @@ public class MainUI : ViewBase
     [SerializeField] private PanelSlide PanelSlide;
     [SerializeField] private Button Button_MyPage;
     [SerializeField] private Button Button_Timer;
-    [SerializeField] private Button Button_Map;
+    [SerializeField] private Button Button_Friend;
     [SerializeField] private Button Button_Dictionary;
     [SerializeField] private Button Button_Quest;
     [SerializeField] private Button Button_Inventory;
@@ -16,18 +16,22 @@ public class MainUI : ViewBase
 
     private void Awake()
     {
-        Button_MyPage.onClick.AddListener(OnClickMyPage);
+        Button_MyPage.onClick.AddListener(() => OnClickMyPage().Forget());
         Button_Timer.onClick.AddListener(() => OnClickTimer().Forget());
-        Button_Map.onClick.AddListener(OnClickMap);
+        Button_Friend.onClick.AddListener(OnClickFriend);
         Button_Dictionary.onClick.AddListener(OnClickDictionary);
         Button_Quest.onClick.AddListener(OnClickQuest);
         Button_Inventory.onClick.AddListener(OnClickInventory);
         Button_Setting.onClick.AddListener(() => OnClickSetting().Forget());
     }
 
-    private void OnClickMyPage()
+    private async UniTask OnClickMyPage()
     {
+        MyPageUI myPage = UIManager.Inst.OpenMyPageUI();
+        myPage.gameObject.SetActive(false);
 
+        await PanelSwitcher.SwitchTo(myPage.GetPanelSlide(), Vector2.right, Vector2.right);
+        UIManager.Inst.CloseMainUI();
     }
 
     private async UniTask OnClickTimer()
@@ -39,7 +43,7 @@ public class MainUI : ViewBase
         UIManager.Inst.CloseMainUI();
     }
 
-    private void OnClickMap()
+    private void OnClickFriend()
     {
 
     }

@@ -6,8 +6,15 @@ public class UserData
     public string userID;
     public string password;
     public string nickname;
+    public string token;
     public double latitude;
     public double longitude;
+}
+
+[Serializable]
+public class AutoLoginData
+{
+    public string token;
 }
 
 [Serializable]
