@@ -12,7 +12,21 @@ public class GameData : MonoBehaviour
     public class FoodData : GameDataBase
     {
         public string Name;
+        public string Country;
         public string Description;
-        public string[] Weather;
+        public string[] Frame;
+    }
+
+    [System.Serializable]
+    public class Weather : GameDataBase
+    {
+        public string[] Food;
+    }
+
+    [System.Serializable]
+    public class CountryData : GameDataBase
+    {
+        public string Name;
+        public string EnName;
     }
 }
