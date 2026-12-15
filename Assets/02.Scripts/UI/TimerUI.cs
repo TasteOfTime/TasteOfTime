@@ -64,7 +64,7 @@ public class TimerUI : ViewBase
         Button_Right.onClick.AddListener(OnClickRight);
         Button_Start.onClick.AddListener(OnClickStart);
         Button_End.onClick.AddListener(OnClickPause);
-        Button_Home.onClick.AddListener(OnClickHome);
+        Button_Home.onClick.AddListener(() => OnClickHome().Forget());
 
         _timerAPI = ServiceManager.Inst.GetTimerAPI();
         _weatherAPI = ServiceManager.Inst.GetWeatherAPI();
@@ -106,12 +106,12 @@ public class TimerUI : ViewBase
         }
     }
 
-    private void OnClickHome()
+    private async UniTask OnClickHome()
     {
         MainUI main = UIManager.Inst.OpenMainUI();
         main.gameObject.SetActive(false);
 
-        PanelSwitcher.SwitchTo(main.GetPanelSlide(), Vector2.right, Vector2.right).Forget();
+        await PanelSwitcher.SwitchTo(main.GetPanelSlide(), Vector2.right, Vector2.right);
         UIManager.Inst.CloseTimerUI();
     }
 
