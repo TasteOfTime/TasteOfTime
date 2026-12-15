@@ -102,6 +102,11 @@ public class DictionaryUI : UIBase
         Text_EnglishName.text = $"({country.EnName})";
     }
 
+    private void SetFoodSlot()
+    {
+
+    }
+
     public PanelSlide GetPanelSlide()
     {
         return PanelSlide;

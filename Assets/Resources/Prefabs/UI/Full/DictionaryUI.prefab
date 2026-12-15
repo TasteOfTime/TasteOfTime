@@ -216,7 +216,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0.00006244969}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5116553440969015797
@@ -253,10 +253,10 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 100, y: 100}
-  m_Spacing: {x: 0, y: 0}
-  m_Constraint: 0
-  m_ConstraintCount: 2
+  m_CellSize: {x: 160, y: 160}
+  m_Spacing: {x: 28, y: 28}
+  m_Constraint: 1
+  m_ConstraintCount: 4
 --- !u!1 &1427850217949326578
 GameObject:
   m_ObjectHideFlags: 0
@@ -312,7 +312,7 @@ MonoBehaviour:
   PanelSlide: {fileID: 290963656058020864}
   PanelSwitcher: {fileID: 6724554511483837767}
   Parent_Food: {fileID: 1658527705800166170}
-  Prefab_Food: {fileID: 0}
+  Prefab_Food: {fileID: 648673542337916449, guid: 78086855269f7e544b0c03e69c57296a, type: 3}
   Button_Close: {fileID: 9114229610566604602}
   Button_Right: {fileID: 3409573679488324138}
   Button_Left: {fileID: 1193310738428674761}
@@ -800,8 +800,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -30.342}
+  m_AnchoredPosition: {x: 12.043, y: -14.452087}
+  m_SizeDelta: {x: -24.0869, y: -44.7941}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5989406623834105483
 CanvasRenderer:
