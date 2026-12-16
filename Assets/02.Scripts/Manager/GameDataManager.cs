@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static GameData;
 
 public class GameDataManager : SingletonBase<GameDataManager>
 {

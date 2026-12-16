@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static GameData;
 
 public class DictionaryUI : UIBase
 {
@@ -13,7 +12,7 @@ public class DictionaryUI : UIBase
 
     [Header("슬롯")]
     [SerializeField] private Transform Parent_Food;
-    [SerializeField] private GameObject Prefab_Food;
+    [SerializeField] private FoodSlot Prefab_Food;
 
     [Header("버튼")]
     [SerializeField] private Button Button_Close;
@@ -33,6 +32,10 @@ public class DictionaryUI : UIBase
 
     private int _countryIndex = 0;
     private List<CountryData> _country;
+    private List<FoodData> _food;
+
+    private ObjectPooling<FoodSlot> _foodSlot;
+    private List<FoodSlot> _activeSlots = new List<FoodSlot>();
 
     private void Awake()
     {
@@ -41,6 +44,9 @@ public class DictionaryUI : UIBase
         Button_Right.onClick.AddListener(OnClickRight);
 
         _country = GameDataManager.Inst.GetAllData<CountryData>();
+        _food = GameDataManager.Inst.GetAllData<FoodData>();
+
+        _foodSlot = new ObjectPooling<FoodSlot>(Prefab_Food, Parent_Food, 10, 20);
     }
 
     private void OnEnable()
@@ -100,11 +106,34 @@ public class DictionaryUI : UIBase
         Image_Country.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Country[{_country[_countryIndex].ID}]");
         Text_CountryName.text = country.Name;
         Text_EnglishName.text = $"({country.EnName})";
+
+        SetFoodSlot();
     }
 
     private void SetFoodSlot()
     {
+        ClearFoodSlot();
 
+        foreach (FoodData food in _food)
+        {
+            if (food.Country == _country[_countryIndex].ID)
+            {
+                FoodSlot slot = _foodSlot.Get();
+                slot.SetFood(food.ID).Forget();
+
+                _activeSlots.Add(slot);
+            }
+        }
+    }
+
+    private void ClearFoodSlot()
+    {
+        foreach (FoodSlot slot in _activeSlots)
+        {
+            _foodSlot.Release(slot);
+        }
+
+        _activeSlots.Clear();
     }
 
     public PanelSlide GetPanelSlide()

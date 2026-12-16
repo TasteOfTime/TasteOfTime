@@ -312,7 +312,7 @@ MonoBehaviour:
   PanelSlide: {fileID: 290963656058020864}
   PanelSwitcher: {fileID: 6724554511483837767}
   Parent_Food: {fileID: 1658527705800166170}
-  Prefab_Food: {fileID: 648673542337916449, guid: 78086855269f7e544b0c03e69c57296a, type: 3}
+  Prefab_Food: {fileID: 297593447799812370, guid: 78086855269f7e544b0c03e69c57296a, type: 3}
   Button_Close: {fileID: 9114229610566604602}
   Button_Right: {fileID: 3409573679488324138}
   Button_Left: {fileID: 1193310738428674761}
@@ -690,6 +690,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -957,6 +958,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1093,6 +1095,7 @@ MonoBehaviour:
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0
@@ -1229,6 +1232,7 @@ MonoBehaviour:
   m_VerticalAlignment: 256
   m_textAlignment: 65535
   m_characterSpacing: 0
+  m_characterHorizontalScale: 1
   m_wordSpacing: 0
   m_lineSpacing: 0
   m_lineSpacingMax: 0

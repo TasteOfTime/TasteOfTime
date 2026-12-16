@@ -49,6 +49,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97458bc31bf78ee409d3ea47d4f683b0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  Image_Food: {fileID: 5511012731142647238}
+  Object_Mask: {fileID: 4384126436191084026}
+  Button_Food: {fileID: 8430038433927171177}
 --- !u!1 &4384126436191084026
 GameObject:
   m_ObjectHideFlags: 0
