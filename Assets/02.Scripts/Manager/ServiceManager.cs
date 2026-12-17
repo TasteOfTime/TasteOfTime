@@ -5,6 +5,7 @@ public class ServiceManager : SingletonBase<ServiceManager>
     [SerializeField] private UserAPI UserAPI;
     [SerializeField] private TimerAPI TimerAPI;
     [SerializeField] private WeatherAPI WeatherAPI;
+    [SerializeField] private CollectionAPI CollectionAPI;
 
     private UserData _userData;
     private TimerData _timerData;
@@ -42,13 +43,13 @@ public class ServiceManager : SingletonBase<ServiceManager>
         return _weatherData;
     }
 
-    public void SetWeatherData(WeatherData weatherData)
-    {
-        _weatherData = weatherData;
-    }
-
     public WeatherAPI GetWeatherAPI()
     {
         return WeatherAPI;
+    }
+
+    public CollectionAPI GetCollectionAPI()
+    {
+        return CollectionAPI;
     }
 }

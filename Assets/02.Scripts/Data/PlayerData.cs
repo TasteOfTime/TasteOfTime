@@ -41,8 +41,15 @@ public class LocationData
     public double longitude;
 }
 
-[System.Serializable]
+[Serializable]
 public class LocationSessionData
 {
     public string token;
+}
+
+[Serializable]
+public class Collection
+{
+    public string userID;
+    public string foodID;
 }

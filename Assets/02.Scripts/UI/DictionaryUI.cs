@@ -72,6 +72,8 @@ public class DictionaryUI : UIBase
         _countryIndex--;
         SetCountry().Forget();
 
+        GameObject_Description.SetActive(false);
+
         if (_countryIndex <= 0)
         {
             Button_Left.gameObject.SetActive(false);
@@ -87,6 +89,8 @@ public class DictionaryUI : UIBase
     {
         _countryIndex++;
         SetCountry().Forget();
+
+        GameObject_Description.SetActive(false);
 
         if (_countryIndex >= _country.Count - 1)
         {
@@ -110,6 +114,18 @@ public class DictionaryUI : UIBase
         SetFoodSlot();
     }
 
+    private async UniTask SetDescription(string foodID)
+    {
+        GameObject_Description.SetActive(true);
+
+        FoodData food = GameDataManager.Inst.GetData<FoodData>(foodID);
+
+        Text_Food.text = food.Name;
+        Text_Description.text = food.Description;
+
+        Image_Food.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Food/{food.Country}[{foodID}]");
+    }
+
     private void SetFoodSlot()
     {
         ClearFoodSlot();
@@ -120,6 +136,7 @@ public class DictionaryUI : UIBase
             {
                 FoodSlot slot = _foodSlot.Get();
                 slot.SetFood(food.ID).Forget();
+                slot.OnSelectFood += (foodID) => SetDescription(foodID).Forget();
 
                 _activeSlots.Add(slot);
             }
@@ -130,6 +147,7 @@ public class DictionaryUI : UIBase
     {
         foreach (FoodSlot slot in _activeSlots)
         {
+            slot.OnSelectFood -= (foodID) => SetDescription(foodID).Forget();
             _foodSlot.Release(slot);
         }
 
