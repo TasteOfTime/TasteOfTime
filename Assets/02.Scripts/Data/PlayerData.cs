@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 [Serializable]
 public class UserData
@@ -52,4 +53,19 @@ public class Collection
 {
     public string userID;
     public string foodID;
+}
+
+[Serializable]
+public class UnlockCountry
+{
+    public long unlockUID;
+    public string userID;
+    public string countryID;
+    public string unlockTime;
+}
+
+[Serializable]
+public class UnlockCountryList
+{
+    public List<UnlockCountry> items;
 }

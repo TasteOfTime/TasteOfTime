@@ -30,15 +30,23 @@ public class DictionaryUI : UIBase
     [SerializeField] private TextMeshProUGUI Text_Description;
     [SerializeField] private GameObject GameObject_Description;
 
+    private UserData _userData;
+    private CountryAPI _countryAPI;
+
     private int _countryIndex = 0;
     private List<CountryData> _country;
     private List<FoodData> _food;
+
+    private List<UnlockCountry> _unlockCountry;
 
     private ObjectPooling<FoodSlot> _foodSlot;
     private List<FoodSlot> _activeSlots = new List<FoodSlot>();
 
     private void Awake()
     {
+        _userData = ServiceManager.Inst.GetUserData();
+        _countryAPI = ServiceManager.Inst.GetCountryAPI();
+
         Button_Close.onClick.AddListener(() => OnClickClose().Forget());
         Button_Left.onClick.AddListener(OnClickLeft);
         Button_Right.onClick.AddListener(OnClickRight);
@@ -51,11 +59,20 @@ public class DictionaryUI : UIBase
 
     private void OnEnable()
     {
+        Initialize().Forget();
+    }
+
+    private async UniTaskVoid Initialize()
+    {
+        _unlockCountry = await _countryAPI.GetUnlockList(_userData.userID);
+
         GameObject_Description.SetActive(false);
-        Button_Left.gameObject.SetActive(false);
 
         _countryIndex = 0;
-        SetCountry().Forget();
+        Button_Left.gameObject.SetActive(false);
+        Button_Right.gameObject.SetActive(_unlockCountry.Count > 1);
+
+        await SetCountry();
     }
 
     private async UniTask OnClickClose()
@@ -69,45 +86,42 @@ public class DictionaryUI : UIBase
 
     private void OnClickLeft()
     {
+        if (_countryIndex <= 0)
+        {
+            return;
+        }
+
         _countryIndex--;
         SetCountry().Forget();
 
         GameObject_Description.SetActive(false);
 
-        if (_countryIndex <= 0)
-        {
-            Button_Left.gameObject.SetActive(false);
-        }
-        
-        if (Button_Right.gameObject.activeSelf == false)
-        {
-            Button_Right.gameObject.SetActive(true);
-        }
+        Button_Left.gameObject.SetActive(_countryIndex > 0);
+        Button_Right.gameObject.SetActive(true);
     }
 
     private void OnClickRight()
     {
+        if (_countryIndex >= _unlockCountry.Count - 1)
+        {
+            return;
+        }
+
         _countryIndex++;
         SetCountry().Forget();
 
         GameObject_Description.SetActive(false);
 
-        if (_countryIndex >= _country.Count - 1)
-        {
-            Button_Right.gameObject.SetActive(false);
-        }
-
-        if (Button_Left.gameObject.activeSelf == false)
-        {
-            Button_Left.gameObject.SetActive(true);
-        }
+        Button_Left.gameObject.SetActive(true);
+        Button_Right.gameObject.SetActive(_countryIndex < _unlockCountry.Count - 1);
     }
 
     private async UniTask SetCountry()
     {
         CountryData country = _country[_countryIndex];
 
-        Image_Country.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Country[{_country[_countryIndex].ID}]");
+        Image_Country.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Country[{country.ID}]");
+
         Text_CountryName.text = country.Name;
         Text_EnglishName.text = $"({country.EnName})";
 
@@ -132,7 +146,7 @@ public class DictionaryUI : UIBase
 
         foreach (FoodData food in _food)
         {
-            if (food.Country == _country[_countryIndex].ID)
+            if (food.Country == _unlockCountry[_countryIndex].countryID)
             {
                 FoodSlot slot = _foodSlot.Get();
                 slot.SetFood(food.ID).Forget();

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8398370897233831039}
   - component: {fileID: 4255541244206248309}
   - component: {fileID: 8878587855502428806}
+  - component: {fileID: 4544708991152720033}
   m_Layer: 0
   m_Name: API
   m_TagString: Untagged
@@ -83,6 +84,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c51209b273b47c3428786a0c885da08e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CollectionAPI
+--- !u!114 &4544708991152720033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141352987159038093}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73d5f513a67e32846a47e10c4233ad31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CountryAPI
 --- !u!1 &402383059101356965
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,6 +145,7 @@ MonoBehaviour:
   TimerAPI: {fileID: 8398370897233831039}
   WeatherAPI: {fileID: 4255541244206248309}
   CollectionAPI: {fileID: 8878587855502428806}
+  CountryAPI: {fileID: 4544708991152720033}
 --- !u!1 &1030249374999991527
 GameObject:
   m_ObjectHideFlags: 0
