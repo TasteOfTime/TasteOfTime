@@ -1,0 +1,134 @@
+[
+  {
+    "ID": "Cooking_01",
+    "Text": "반죽하는 중..."
+  },
+  {
+    "ID": "Cooking_02",
+    "Text": "모양 잡는 중..."
+  },
+  {
+    "ID": "Cooking_03",
+    "Text": "찜기에 찌는 중..."
+  },
+  {
+    "ID": "Cooking_04",
+    "Text": "재료 섞는 중..."
+  },
+  {
+    "ID": "Cooking_05",
+    "Text": "파우더 뿌리는 중..."
+  },
+  {
+    "ID": "Cooking_06",
+    "Text": "팬에 굽는 중..."
+  },
+  {
+    "ID": "Cooking_07",
+    "Text": "얼음 준비 중..."
+  },
+  {
+    "ID": "Cooking_08",
+    "Text": "음료 붓는 중..."
+  },
+  {
+    "ID": "Cooking_09",
+    "Text": "재료 준비 중..."
+  },
+  {
+    "ID": "Cooking_10",
+    "Text": "끓이는 중..."
+  },
+  {
+    "ID": "Cooking_11",
+    "Text": "체에 거르는 중..."
+  },
+  {
+    "ID": "Cooking_12",
+    "Text": "밥 짓는 중..."
+  },
+  {
+    "ID": "Cooking_13",
+    "Text": "플레이팅 중..."
+  },
+  {
+    "ID": "Cooking_14",
+    "Text": "녹이는 중..."
+  },
+  {
+    "ID": "Cooking_15",
+    "Text": "튀기는 중..."
+  },
+  {
+    "ID": "Cooking_16",
+    "Text": "떡 만드는 중..."
+  },
+  {
+    "ID": "Cooking_17",
+    "Text": "굳히는 중..."
+  },
+  {
+    "ID": "Cooking_18",
+    "Text": "말리는 중..."
+  },
+  {
+    "ID": "Cooking_19",
+    "Text": "소스 바르는 중..."
+  },
+  {
+    "ID": "Cooking_20",
+    "Text": "꼬치 준비 중..."
+  },
+  {
+    "ID": "Cooking_21",
+    "Text": "믹서기로 가는 중..."
+  },
+  {
+    "ID": "Cooking_22",
+    "Text": "재료 올리는 중..."
+  },
+  {
+    "ID": "Cooking_23",
+    "Text": "얼리는 중..."
+  },
+  {
+    "ID": "Cooking_24",
+    "Text": "오븐에 굽는 중..."
+  },
+  {
+    "ID": "Cooking_25",
+    "Text": "재료 자르는 중..."
+  },
+  {
+    "ID": "Cooking_26",
+    "Text": "화로에 굽는 중..."
+  },
+  {
+    "ID": "Cooking_27",
+    "Text": "시럽 뿌리는 중..."
+  },
+  {
+    "ID": "Cooking_28",
+    "Text": "차 우리는 중..."
+  },
+  {
+    "ID": "Cooking_29",
+    "Text": "머랭 치는 중..."
+  },
+  {
+    "ID": "Cooking_30",
+    "Text": "커피 내리는 중..."
+  },
+  {
+    "ID": "Cooking_31",
+    "Text": "발효시키는 중..."
+  },
+  {
+    "ID": "Cooking_32",
+    "Text": "추출하는 중..."
+  },
+  {
+    "ID": "Cooking_33",
+    "Text": "크림 만드는 중..."
+  }
+]

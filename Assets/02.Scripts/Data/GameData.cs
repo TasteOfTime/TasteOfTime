@@ -1,6 +1,4 @@
-﻿using UnityEngine;
-
-[System.Serializable]
+﻿[System.Serializable]
 public class GameDataBase
 {
     public string ID;
@@ -13,6 +11,7 @@ public class FoodData : GameDataBase
     public string Country;
     public string Description;
     public string[] Frame;
+    public string[] CookingText;
 }
 
 [System.Serializable]
@@ -26,4 +25,10 @@ public class CountryData : GameDataBase
 {
     public string Name;
     public string EnName;
+}
+
+[System.Serializable]
+public class CookingData : GameDataBase
+{
+    public string Text;
 }

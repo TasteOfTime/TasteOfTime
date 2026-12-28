@@ -23,6 +23,7 @@ public class GameDataManager : SingletonBase<GameDataManager>
         LoadData<FoodData>("Food");
         LoadData<Weather>("Weather");
         LoadData<CountryData>("Country");
+        LoadData<CookingData>("Cooking");
     }
 
     private void LoadData<T>(string table) where T : GameDataBase

@@ -1,5 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,6 +46,14 @@ public class TimerUI : ViewBase
     [SerializeField] private Image Image_Food;
     [SerializeField] private TextMeshProUGUI Text_Progress;
 
+    private List<Sprite> _cookingSprite = new List<Sprite>();
+    private long _cookingDuration = 0;
+    private int _cookingStage = 0;
+    private string _selectFood;
+    private int _currentFrame = 0;
+    private int _animationVersion = 0;
+    private int _playStage = -1;
+
     private TimerState[] _states = { TimerState.Study, TimerState.Read, TimerState.Work, TimerState.Break };
     private int _currentState = 0;
     private bool _isRunning = false;
@@ -54,23 +63,29 @@ public class TimerUI : ViewBase
 
     private TimerAPI _timerAPI;
     private WeatherAPI _weatherAPI;
+    private CountryAPI _countryAPI;
     private TimerData _timerData;
     private UserData _userData;
     private WeatherData _weatherData;
+
+    private List<FoodData> _foodData;
 
     private void Awake()
     {
         Button_Left.onClick.AddListener(OnClickLeft);
         Button_Right.onClick.AddListener(OnClickRight);
         Button_Start.onClick.AddListener(OnClickStart);
-        Button_End.onClick.AddListener(OnClickPause);
+        Button_End.onClick.AddListener(() => OnClickPause().Forget());
         Button_Home.onClick.AddListener(() => OnClickHome().Forget());
 
         _timerAPI = ServiceManager.Inst.GetTimerAPI();
         _weatherAPI = ServiceManager.Inst.GetWeatherAPI();
+        _countryAPI = ServiceManager.Inst.GetCountryAPI();
         _timerData = ServiceManager.Inst.GetTimerData();
         _userData = ServiceManager.Inst.GetUserData();
         _weatherData = ServiceManager.Inst.GetWeatherData();
+
+        _foodData = GameDataManager.Inst.GetAllData<FoodData>();
     }
 
     private void OnEnable()
@@ -84,6 +99,8 @@ public class TimerUI : ViewBase
         SetStateText(state);
         SetStateIcon(state).Forget();
         SetWeather().Forget();
+
+        UpdateCookingTimer().Forget();
     }
 
     private void Update()
@@ -104,6 +121,11 @@ public class TimerUI : ViewBase
 
             UpdateTimerText();
         }
+    }
+
+    private void OnDisable()
+    {
+        _animationVersion++;
     }
 
     private async UniTask OnClickHome()
@@ -204,16 +226,16 @@ public class TimerUI : ViewBase
         _timerData.start = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss");
     }
 
-    private void OnClickPause()
+    private async UniTask OnClickPause()
     {
         _isRunning = false;
 
         _timerData.duration = _second;
         _timerData.end = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss");
 
-        _timerAPI.SaveTimer(_timerData).Forget();
+        await _timerAPI.SaveTimer(_timerData);
 
-        UpdateTodayTimer().Forget();
+        await UpdateTodayTimer();
         Text_CurrentTimer.text = "00:00:00";
 
         Button_Start.gameObject.SetActive(true);
@@ -244,6 +266,110 @@ public class TimerUI : ViewBase
 
             Text_TodayTimer.text = $"{hour:00}:{minutes:00}:{seconds:00}";
         }
+    }
+
+    private async UniTask UpdateCookingTimer()
+    {
+        _cookingDuration = await _timerAPI.GetCookingTimer(_userData);
+
+        if (_cookingDuration < 0)
+        {
+            return;
+        }
+
+        _cookingStage = Mathf.Clamp((int)(_cookingDuration / 3600), 0, 2);
+
+        if (string.IsNullOrEmpty(_selectFood))
+        {
+            _selectFood = await SelectRandomFood();
+
+            if (string.IsNullOrEmpty(_selectFood))
+            {
+                return;
+            }
+        }
+
+        FoodData food = GameDataManager.Inst.GetData<FoodData>(_selectFood);
+        string cooking = GameDataManager.Inst.GetData<CookingData>(food.CookingText[_cookingStage]).Text;
+
+        Text_Progress.text = cooking;
+
+        if (_playStage != _cookingStage)
+        {
+            _playStage = _cookingStage;
+            PlayCookingAnimation(food, _cookingStage).Forget();
+        }
+    }
+
+    private async UniTask Typing()
+    {
+
+    }
+
+    private async UniTask PlayCookingAnimation(FoodData food, int stage)
+    {
+        int version = ++_animationVersion;
+        string frame = food.Frame[stage];
+
+        _cookingSprite.Clear();
+
+        for (int i = 0; i < 10; i++)
+        {
+            Sprite sprite = await ResourceManager.Inst.LoadSprite($"Process/{frame}[{frame}_{i}]");
+
+            if (version != _animationVersion)
+            {
+                return;
+            }
+
+            _cookingSprite.Add(sprite);
+        }
+
+        _currentFrame = 0;
+
+        while (version == _animationVersion && isActiveAndEnabled)
+        {
+            Image_Food.sprite = _cookingSprite[_currentFrame];
+
+            _currentFrame++;
+
+            if (_currentFrame >= _cookingSprite.Count)
+            {
+                _currentFrame = 0;
+            }
+
+            await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
+
+            if (version != _animationVersion)
+            {
+                return;
+            }
+        }
+    }
+
+    private async UniTask<string> SelectRandomFood()
+    {
+        List<UnlockCountry> unlockCountry = await _countryAPI.GetUnlockList(_userData.userID);
+        HashSet<string> countryID = new HashSet<string>();
+
+        foreach (UnlockCountry country in unlockCountry)
+        {
+            countryID.Add(country.countryID);
+        }
+
+        List<FoodData> candidates = new List<FoodData>();
+
+        foreach (FoodData food in _foodData)
+        {
+            if (countryID.Contains(food.Country))
+            {
+                candidates.Add(food);
+            }
+        }
+
+        int randomIndex = UnityEngine.Random.Range(0, candidates.Count);
+
+        return candidates[randomIndex].ID;
     }
 
     private async UniTask SetWeather()

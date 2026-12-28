@@ -1,4 +1,6 @@
 ﻿using Cysharp.Threading.Tasks;
+using NUnit.Framework;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -37,7 +39,7 @@ public class CollectionAPI : MonoBehaviour
 
         using UnityWebRequest request = UnityWebRequest.Get(url);
 
-        var operation = request.SendWebRequest();
+        UnityWebRequestAsyncOperation operation = request.SendWebRequest();
         await UniTask.WaitUntil(() => operation.isDone);
 
         if (request.result != UnityWebRequest.Result.Success)
