@@ -381,17 +381,6 @@ public class TimerUI : ViewBase
 
         foreach (FoodData food in _foodData)
         {
-            bool countryMatch = countryID.Contains(food.Country);
-            bool weatherMatch = food.Weather != null &&
-                                food.Weather.Contains(currentWeather);
-
-            Debug.Log(
-                $"음식 ID: {food.ID}, " +
-                $"국가: {food.Country}, 국가 일치: {countryMatch}, " +
-                $"날씨: {string.Join(",", food.Weather ?? new string[0])}, " +
-                $"날씨 일치: {weatherMatch}"
-            );
-
             if (countryID.Contains(food.Country) && food.Weather.Contains(currentWeather))
             {
                 candidates.Add(food);
@@ -400,7 +389,6 @@ public class TimerUI : ViewBase
 
         int randomIndex = UnityEngine.Random.Range(0, candidates.Count);
 
-        Debug.Log($"{candidates.Count}, {randomIndex}, {currentWeather}");
         return candidates[randomIndex].ID;
     }
 
