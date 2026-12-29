@@ -64,6 +64,7 @@ public class TimerUI : ViewBase
     private TimerAPI _timerAPI;
     private WeatherAPI _weatherAPI;
     private CountryAPI _countryAPI;
+    private CookingAPI _cookingAPI;
     private TimerData _timerData;
     private UserData _userData;
     private WeatherData _weatherData;
@@ -74,13 +75,14 @@ public class TimerUI : ViewBase
     {
         Button_Left.onClick.AddListener(OnClickLeft);
         Button_Right.onClick.AddListener(OnClickRight);
-        Button_Start.onClick.AddListener(OnClickStart);
+        Button_Start.onClick.AddListener(() =>OnClickStart().Forget());
         Button_End.onClick.AddListener(() => OnClickPause().Forget());
         Button_Home.onClick.AddListener(() => OnClickHome().Forget());
 
         _timerAPI = ServiceManager.Inst.GetTimerAPI();
         _weatherAPI = ServiceManager.Inst.GetWeatherAPI();
         _countryAPI = ServiceManager.Inst.GetCountryAPI();
+        _cookingAPI = ServiceManager.Inst.GetCookingAPI();
         _timerData = ServiceManager.Inst.GetTimerData();
         _userData = ServiceManager.Inst.GetUserData();
         _weatherData = ServiceManager.Inst.GetWeatherData();
@@ -100,7 +102,8 @@ public class TimerUI : ViewBase
         SetStateIcon(state).Forget();
         SetWeather().Forget();
 
-        UpdateCookingTimer().Forget();
+        Image_Food.gameObject.SetActive(false);
+        Text_Progress.gameObject.SetActive(false);
     }
 
     private void Update()
@@ -126,6 +129,7 @@ public class TimerUI : ViewBase
     private void OnDisable()
     {
         _animationVersion++;
+        _playStage = -1;
     }
 
     private async UniTask OnClickHome()
@@ -209,7 +213,7 @@ public class TimerUI : ViewBase
         Image_State.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/State[{stateName}]");
     }
 
-    private void OnClickStart()
+    private async UniTask OnClickStart()
     {
         _isRunning = true;
         _second = 0;
@@ -220,6 +224,9 @@ public class TimerUI : ViewBase
 
         Button_Left.gameObject.SetActive(false);
         Button_Right.gameObject.SetActive(false);
+        Button_Home.gameObject.SetActive(false);
+
+        await UpdateCookingTimer();
 
         _timerData.userID = _userData.userID;
         _timerData.type = _states[_currentState].ToString();
@@ -243,6 +250,10 @@ public class TimerUI : ViewBase
 
         Button_Left.gameObject.SetActive(true);
         Button_Right.gameObject.SetActive(true);
+
+        Button_Home.gameObject.SetActive(true);
+        Image_Food .gameObject.SetActive(false);
+        Text_Progress.gameObject.SetActive(false);
     }
 
     private void UpdateTimerText()
@@ -281,11 +292,18 @@ public class TimerUI : ViewBase
 
         if (string.IsNullOrEmpty(_selectFood))
         {
-            _selectFood = await SelectRandomFood();
+            _selectFood = await _cookingAPI.GetCookingFood(_userData);
 
             if (string.IsNullOrEmpty(_selectFood))
             {
-                return;
+                _selectFood = await SelectRandomFood();
+
+                if (string.IsNullOrEmpty(_selectFood))
+                {
+                    return;
+                }
+
+                await _cookingAPI.SaveCookingFood(_userData, _selectFood);
             }
         }
 
@@ -297,7 +315,12 @@ public class TimerUI : ViewBase
         if (_playStage != _cookingStage)
         {
             _playStage = _cookingStage;
-            PlayCookingAnimation(food, _cookingStage).Forget();
+            await PlayCookingAnimation(food, _cookingStage);
+        }
+        else
+        {
+            Image_Food.gameObject.SetActive(true);
+            Text_Progress.gameObject.SetActive(true);
         }
     }
 
@@ -326,6 +349,10 @@ public class TimerUI : ViewBase
         }
 
         _currentFrame = 0;
+        Image_Food.sprite = _cookingSprite[0];
+
+        Image_Food.gameObject.SetActive(true);
+        Text_Progress.gameObject.SetActive(true);
 
         while (version == _animationVersion && isActiveAndEnabled)
         {
@@ -338,12 +365,7 @@ public class TimerUI : ViewBase
                 _currentFrame = 0;
             }
 
-            await UniTask.Delay(TimeSpan.FromSeconds(0.1f));
-
-            if (version != _animationVersion)
-            {
-                return;
-            }
+            await UniTask.Delay(TimeSpan.FromSeconds(0.3f));
         }
     }
 

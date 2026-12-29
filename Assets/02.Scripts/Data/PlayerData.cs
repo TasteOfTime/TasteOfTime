@@ -13,6 +13,13 @@ public class UserData
 }
 
 [Serializable]
+public class CookingFoodData
+{
+    public string userID;
+    public string foodID;
+}
+
+[Serializable]
 public class AutoLoginData
 {
     public string token;

@@ -7,6 +7,7 @@ public class ServiceManager : SingletonBase<ServiceManager>
     [SerializeField] private WeatherAPI WeatherAPI;
     [SerializeField] private CollectionAPI CollectionAPI;
     [SerializeField] private CountryAPI CountryAPI;
+    [SerializeField] private CookingAPI CookingAPI;
 
     private UserData _userData;
     private TimerData _timerData;
@@ -57,5 +58,10 @@ public class ServiceManager : SingletonBase<ServiceManager>
     public CountryAPI GetCountryAPI()
     {
         return CountryAPI;
+    }
+
+    public CookingAPI GetCookingAPI()
+    {
+        return CookingAPI;
     }
 }
