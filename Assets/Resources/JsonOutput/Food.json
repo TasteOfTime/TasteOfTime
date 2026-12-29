@@ -13,6 +13,12 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_03"
+    ],
+    "Weather": [
+      "Clouds",
+      "Snow",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -29,6 +35,11 @@
       "Cooking_04",
       "Cooking_33",
       "Cooking_05"
+    ],
+    "Weather": [
+      "Clouds",
+      "Fog",
+      "Sand"
     ]
   },
   {
@@ -45,6 +56,9 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_06"
+    ],
+    "Weather": [
+      "Rain"
     ]
   },
   {
@@ -61,6 +75,9 @@
       "Cooking_07",
       "Cooking_04",
       "Cooking_08"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -77,6 +94,10 @@
       "Cooking_09",
       "Cooking_10",
       "Cooking_11"
+    ],
+    "Weather": [
+      "Clear",
+      "Rain"
     ]
   },
   {
@@ -93,6 +114,10 @@
       "Cooking_32",
       "Cooking_12",
       "Cooking_10"
+    ],
+    "Weather": [
+      "Clear",
+      "Rain"
     ]
   },
   {
@@ -109,6 +134,11 @@
       "Cooking_07",
       "Cooking_07",
       "Cooking_22"
+    ],
+    "Weather": [
+      "Clear",
+      "Clouds",
+      "Rain"
     ]
   },
   {
@@ -125,6 +155,12 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_15"
+    ],
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -141,6 +177,10 @@
       "Cooking_16",
       "Cooking_25",
       "Cooking_05"
+    ],
+    "Weather": [
+      "Clouds",
+      "Snow"
     ]
   },
   {
@@ -157,6 +197,11 @@
       "Cooking_16",
       "Cooking_10",
       "Cooking_10"
+    ],
+    "Weather": [
+      "Snow",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -173,6 +218,11 @@
       "Cooking_01",
       "Cooking_06",
       "Cooking_13"
+    ],
+    "Weather": [
+      "Clouds",
+      "Fog",
+      "Sand"
     ]
   },
   {
@@ -189,6 +239,10 @@
       "Cooking_14",
       "Cooking_17",
       "Cooking_18"
+    ],
+    "Weather": [
+      "Clear",
+      "Squall"
     ]
   },
   {
@@ -205,6 +259,10 @@
       "Cooking_01",
       "Cooking_06",
       "Cooking_02"
+    ],
+    "Weather": [
+      "Clear",
+      "Clouds"
     ]
   },
   {
@@ -221,6 +279,11 @@
       "Cooking_01",
       "Cooking_06",
       "Cooking_02"
+    ],
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Thunderstorm"
     ]
   },
   {
@@ -237,6 +300,12 @@
       "Cooking_16",
       "Cooking_25",
       "Cooking_26"
+    ],
+    "Weather": [
+      "Rain",
+      "Snow",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -253,6 +322,10 @@
       "Cooking_16",
       "Cooking_20",
       "Cooking_19"
+    ],
+    "Weather": [
+      "Clear",
+      "Clouds"
     ]
   },
   {
@@ -269,6 +342,12 @@
       "Cooking_10",
       "Cooking_17",
       "Cooking_13"
+    ],
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand",
+      "Thunderstorm"
     ]
   },
   {
@@ -285,6 +364,11 @@
       "Cooking_09",
       "Cooking_10",
       "Cooking_10"
+    ],
+    "Weather": [
+      "Clouds",
+      "Snow",
+      "Squall"
     ]
   },
   {
@@ -301,6 +385,9 @@
       "Cooking_07",
       "Cooking_27",
       "Cooking_08"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -317,6 +404,9 @@
       "Cooking_07",
       "Cooking_21",
       "Cooking_27"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -333,6 +423,11 @@
       "Cooking_04",
       "Cooking_02",
       "Cooking_03"
+    ],
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand"
     ]
   },
   {
@@ -349,6 +444,11 @@
       "Cooking_16",
       "Cooking_01",
       "Cooking_10"
+    ],
+    "Weather": [
+      "Rain",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -365,6 +465,11 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_03"
+    ],
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand"
     ]
   },
   {
@@ -381,6 +486,9 @@
       "Cooking_20",
       "Cooking_27",
       "Cooking_17"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -397,6 +505,11 @@
       "Cooking_14",
       "Cooking_15",
       "Cooking_27"
+    ],
+    "Weather": [
+      "Clouds",
+      "Rain",
+      "Thunderstorm"
     ]
   },
   {
@@ -413,6 +526,12 @@
       "Cooking_04",
       "Cooking_02",
       "Cooking_15"
+    ],
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Snow",
+      "Squall"
     ]
   },
   {
@@ -429,6 +548,11 @@
       "Cooking_01",
       "Cooking_03",
       "Cooking_19"
+    ],
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand"
     ]
   },
   {
@@ -445,6 +569,10 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Clouds",
+      "Squall"
     ]
   },
   {
@@ -461,6 +589,10 @@
       "Cooking_01",
       "Cooking_22",
       "Cooking_02"
+    ],
+    "Weather": [
+      "Clouds",
+      "Snow"
     ]
   },
   {
@@ -477,6 +609,9 @@
       "Cooking_07",
       "Cooking_28",
       "Cooking_08"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -493,6 +628,9 @@
       "Cooking_29",
       "Cooking_24",
       "Cooking_02"
+    ],
+    "Weather": [
+      "Clouds"
     ]
   },
   {
@@ -509,6 +647,12 @@
       "Cooking_09",
       "Cooking_10",
       "Cooking_11"
+    ],
+    "Weather": [
+      "Rain",
+      "Snow",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -525,6 +669,12 @@
       "Cooking_09",
       "Cooking_10",
       "Cooking_10"
+    ],
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand",
+      "Snow"
     ]
   },
   {
@@ -541,6 +691,9 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -557,6 +710,9 @@
       "Cooking_29",
       "Cooking_24",
       "Cooking_02"
+    ],
+    "Weather": [
+      "Clouds"
     ]
   },
   {
@@ -573,6 +729,11 @@
       "Cooking_33",
       "Cooking_17",
       "Cooking_14"
+    ],
+    "Weather": [
+      "Rain",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -589,6 +750,9 @@
       "Cooking_09",
       "Cooking_21",
       "Cooking_23"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -605,6 +769,11 @@
       "Cooking_01",
       "Cooking_24",
       "Cooking_27"
+    ],
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Snow"
     ]
   },
   {
@@ -621,6 +790,11 @@
       "Cooking_30",
       "Cooking_10",
       "Cooking_04"
+    ],
+    "Weather": [
+      "Rain",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -637,6 +811,11 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Clouds",
+      "Fog",
+      "Sand"
     ]
   },
   {
@@ -653,6 +832,9 @@
       "Cooking_09",
       "Cooking_06",
       "Cooking_13"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -669,6 +851,12 @@
       "Cooking_04",
       "Cooking_01",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Snow",
+      "Squall"
     ]
   },
   {
@@ -685,6 +873,9 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Clouds"
     ]
   },
   {
@@ -701,6 +892,10 @@
       "Cooking_31",
       "Cooking_32",
       "Cooking_31"
+    ],
+    "Weather": [
+      "Rain",
+      "Thunderstorm"
     ]
   },
   {
@@ -717,6 +912,10 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Clear",
+      "Squall"
     ]
   },
   {
@@ -733,6 +932,11 @@
       "Cooking_01",
       "Cooking_02",
       "Cooking_24"
+    ],
+    "Weather": [
+      "Clouds",
+      "Fog",
+      "Sand"
     ]
   },
   {
@@ -749,6 +953,11 @@
       "Cooking_01",
       "Cooking_09",
       "Cooking_13"
+    ],
+    "Weather": [
+      "Snow",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -765,6 +974,12 @@
       "Cooking_09",
       "Cooking_04",
       "Cooking_13"
+    ],
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Thunderstorm",
+      "Squall"
     ]
   },
   {
@@ -781,6 +996,9 @@
       "Cooking_09",
       "Cooking_13",
       "Cooking_28"
+    ],
+    "Weather": [
+      "Clear"
     ]
   },
   {
@@ -788,11 +1006,19 @@
     "Name": "빅토리아 케이크",
     "Country": "England_01",
     "Description": "두 장의 부드럽고 고소한 버터 스펀지 케이크 시트 사이에 딸기잼과 생크림을 샌드하고 윗면에 아이싱 없이 곱게 슈거파우더만 뿌려 완성하는 영국의 대표적인 전통 케이크",
-    "Frame": null,
+    "Frame": [
+      "Process_01",
+      "Process_125",
+      "Process_126"
+    ],
     "CookingText": [
       "Cooking_01",
       "Cooking_24",
       "Cooking_22"
+    ],
+    "Weather": [
+      "Clouds",
+      "Snow"
     ]
   },
   {
@@ -800,16 +1026,38 @@
     "Name": "슈니첼",
     "Country": "Austria_01",
     "Description": "뼈 없는 고기를 고기 망치로 얇고 넓게 두드려 편 뒤 밀가루, 달걀물, 빵가루를 순서대로 묻혀 기름에 노릇하고 바삭하게 튀겨낸 커틀릿 요리",
-    "Frame": null,
-    "CookingText": null
+    "Frame": [
+      "Process_127",
+      "Process_128",
+      "Process_129"
+    ],
+    "CookingText": [
+      "Cooking_09",
+      "Cooking_01",
+      "Cooking_15"
+    ],
+    "Weather": [
+      "Clear"
+    ]
   },
   {
     "ID": "Food_52",
     "Name": "린처토르테",
     "Country": "Austria_01",
     "Description": "구운 헤이즐넛 가루, 밀가루와 시나몬 같은 향신료를 섞어 만든 반죽 위에 레드 커런트 잼을 펴 바르고 윗면에 반죽을 격자무늬로 얹어 구운 린츠 지방의 타르트",
-    "Frame": null,
-    "CookingText": null
+    "Frame": [
+      "Process_130",
+      "Process_131",
+      "Process_132"
+    ],
+    "CookingText": [
+      "Cooking_01",
+      "Cooking_02",
+      "Cooking_24"
+    ],
+    "Weather": [
+      "Clouds"
+    ]
   },
   {
     "ID": "Food_53",
@@ -817,7 +1065,16 @@
     "Country": "Austria_01",
     "Description": "종잇장처럼 얇게 늘린 페이스트리 반죽 안에 과일이나 치즈 등의 속재료를 듬뿍 넣고 돌돌 말아 오븐에 바삭하게 구워낸 페이스트리",
     "Frame": null,
-    "CookingText": null
+    "CookingText": [
+      "Cooking_01",
+      "Cooking_02",
+      "Cooking_24"
+    ],
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand"
+    ]
   },
   {
     "ID": "Food_54",
@@ -825,7 +1082,10 @@
     "Country": "Austria_01",
     "Description": "묵직하고 진한 초콜릿 스펀지 케이크 시트 사이에 살구잼을 바르고 겉면 전체를 매끄럽고 윤기 나는 다크 초콜릿으로 코팅한 초콜릿 케이크",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Rain"
+    ]
   },
   {
     "ID": "Food_55",
@@ -833,7 +1093,11 @@
     "Country": "Austria_01",
     "Description": "진하게 내린 커피에 따뜻한 우유와 부드러운 우유 거품을 1:1 비율로 섞어 마시는 오스트리아 빈의 대표적인 전통 커피",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Snow",
+      "Squall"
+    ]
   },
   {
     "ID": "Food_56",
@@ -841,7 +1105,12 @@
     "Country": "Austria_01",
     "Description": "머랭을 섞어 도톰하게 구운 팬케이크 반죽을 한입 크기로 찢어가며 버터와 설탕에 섞은 뒤 슈거파우더와 자두 콩포트를 곁들여 먹는 팬케이크 요리",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Rain",
+      "Snow",
+      "Thunderstorm"
+    ]
   },
   {
     "ID": "Food_57",
@@ -849,7 +1118,10 @@
     "Country": "Austria_01",
     "Description": "씨를 뺀 통살구를 감자나 생치즈 반죽으로 감싸 삶은 뒤 버터에 고소하게 볶은 빵가루와 설탕을 겉에 묻혀 먹는 여름 전통 디저트",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clear"
+    ]
   },
   {
     "ID": "Food_58",
@@ -857,7 +1129,12 @@
     "Country": "Austria_01",
     "Description": "진한 블랙커피 위에 차갑게 휘핑한 생크림을 두껍게 얹는 오스트리아 빈의 대표적인 전통 커피",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Snow",
+      "Thunderstorm",
+      "Squall"
+    ]
   },
   {
     "ID": "Food_59",
@@ -865,7 +1142,10 @@
     "Country": "Austria_01",
     "Description": "피스타치오 마지판을 중심에 넣고 부드러운 헤이즐넛 누가 크림으로 감싼 뒤 겉을 진한 다크 초콜릿으로 코팅한 초콜릿 볼",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clouds"
+    ]
   },
   {
     "ID": "Food_60",
@@ -873,7 +1153,12 @@
     "Country": "Austria_01",
     "Description": "하얀 머랭 줄무늬와 노란 스펀지 줄무늬가 번갈아 구워진 시트 사이에 진한 커피 생크림과 레드커런트 잼을 채워 넣은 전통 페이스트리 케이크",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Thunderstorm"
+    ]
   },
   {
     "ID": "Food_61",
@@ -881,7 +1166,11 @@
     "Country": "America_01",
     "Description": "옥수수 알갱이에 열을 가해 내부 수분이 수증기로 팽창하면서 터져 하얗고 폭신하게 부풀어 오른 간식",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Rain",
+      "Thunderstorm"
+    ]
   },
   {
     "ID": "Food_62",
@@ -889,7 +1178,10 @@
     "Country": "America_01",
     "Description": "모닥불에 겉은 노릇하고 속은 쫀득하게 구운 마시멜로와 판 초콜릿 한 조각을 바삭한 그레이엄 크래커 두 장 사이에 끼워 먹는 캠핑 간식",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clear"
+    ]
   },
   {
     "ID": "Food_63",
@@ -897,7 +1189,10 @@
     "Country": "America_01",
     "Description": "콜라나무 열매 추출물과 캐러멜 색소, 바닐라, 시나몬, 감귤류 향료를 배합한 시럽에 탄산수를 섞어 만든 탄산음료",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clear"
+    ]
   },
   {
     "ID": "Food_64",
@@ -905,7 +1200,10 @@
     "Country": "America_01",
     "Description": "뼈를 발라낸 닭고기 살을 곱게 다져 한입 크기로 빚은 뒤 밀가루나 반죽 옷을 입혀 기름에 바삭하게 튀기거나 오븐에 구워낸 간식",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clouds"
+    ]
   },
   {
     "ID": "Food_65",
@@ -913,7 +1211,13 @@
     "Country": "America_01",
     "Description": "부드러운 식빵 두 장 사이에 고소하고 짭짤한 땅콩버터와 달콤새콤한 과일 잼을 듬뿍 발라 겹쳐 먹는 음식",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Fog",
+      "Rain",
+      "Sand",
+      "Snow"
+    ]
   },
   {
     "ID": "Food_66",
@@ -921,7 +1225,12 @@
     "Country": "America_01",
     "Description": "길쭉하게 반을 가른 부드러운 핫도그 빵 사이에 삶거나 구운 소시지를 끼우고 그 위에 머스타드, 케첩, 다진 양파, 피클 렐리시 등 다양한 토핑을 얹어 먹는 음식",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Rain",
+      "Thunderstorm",
+      "Squall"
+    ]
   },
   {
     "ID": "Food_67",
@@ -929,7 +1238,10 @@
     "Country": "America_01",
     "Description": "사사프라스 나무뿌리나 사르사파릴라 덩굴뿌리 추출물에 바닐라, 감초 등의 향신료와 탄산수를 더해 만든 알코올이 전혀 없는 탄산음료",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clouds"
+    ]
   },
   {
     "ID": "Food_68",
@@ -937,7 +1249,10 @@
     "Country": "America_01",
     "Description": "신선하거나 얼린 과일, 채소에 얼음, 요거트, 우유, 주스 등을 넣고 블렌더로 곱게 갈아 퓌레처럼 걸쭉하고 부드럽게 만든 음료",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clear"
+    ]
   },
   {
     "ID": "Food_69",
@@ -945,7 +1260,12 @@
     "Country": "America_01",
     "Description": "녹인 다크 초콜릿과 버터, 설탕, 달걀, 소량의 밀가루를 섞어 얇은 사각 팬에 구워낸 뒤 네모난 조각으로 잘라 먹는 초콜릿 구움과자",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Fog",
+      "Sand",
+      "Snow"
+    ]
   },
   {
     "ID": "Food_70",
@@ -953,6 +1273,9 @@
     "Country": "America_01",
     "Description": "차가운 우유에 아이스크림과 바닐라, 초콜릿, 딸기 등 달콤한 시럽을 넣고 믹서로 곱게 갈아 크리미하게 만든 디저트 음료",
     "Frame": null,
-    "CookingText": null
+    "CookingText": null,
+    "Weather": [
+      "Clear"
+    ]
   }
 ]

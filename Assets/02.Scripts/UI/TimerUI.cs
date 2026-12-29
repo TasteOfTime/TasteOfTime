@@ -1,6 +1,7 @@
 ﻿using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -226,6 +227,7 @@ public class TimerUI : ViewBase
         Button_Right.gameObject.SetActive(false);
         Button_Home.gameObject.SetActive(false);
 
+        await SetWeather();
         await UpdateCookingTimer();
 
         _timerData.userID = _userData.userID;
@@ -324,11 +326,6 @@ public class TimerUI : ViewBase
         }
     }
 
-    private async UniTask Typing()
-    {
-
-    }
-
     private async UniTask PlayCookingAnimation(FoodData food, int stage)
     {
         int version = ++_animationVersion;
@@ -380,10 +377,22 @@ public class TimerUI : ViewBase
         }
 
         List<FoodData> candidates = new List<FoodData>();
+        string currentWeather = _weatherData.weather;
 
         foreach (FoodData food in _foodData)
         {
-            if (countryID.Contains(food.Country))
+            bool countryMatch = countryID.Contains(food.Country);
+            bool weatherMatch = food.Weather != null &&
+                                food.Weather.Contains(currentWeather);
+
+            Debug.Log(
+                $"음식 ID: {food.ID}, " +
+                $"국가: {food.Country}, 국가 일치: {countryMatch}, " +
+                $"날씨: {string.Join(",", food.Weather ?? new string[0])}, " +
+                $"날씨 일치: {weatherMatch}"
+            );
+
+            if (countryID.Contains(food.Country) && food.Weather.Contains(currentWeather))
             {
                 candidates.Add(food);
             }
@@ -391,6 +400,7 @@ public class TimerUI : ViewBase
 
         int randomIndex = UnityEngine.Random.Range(0, candidates.Count);
 
+        Debug.Log($"{candidates.Count}, {randomIndex}, {currentWeather}");
         return candidates[randomIndex].ID;
     }
 

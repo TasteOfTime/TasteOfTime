@@ -21,7 +21,6 @@ public class GameDataManager : SingletonBase<GameDataManager>
     public void LoadAllData()
     {
         LoadData<FoodData>("Food");
-        LoadData<Weather>("Weather");
         LoadData<CountryData>("Country");
         LoadData<CookingData>("Cooking");
     }

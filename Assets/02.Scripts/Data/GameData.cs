@@ -12,12 +12,7 @@ public class FoodData : GameDataBase
     public string Description;
     public string[] Frame;
     public string[] CookingText;
-}
-
-[System.Serializable]
-public class Weather : GameDataBase
-{
-    public string[] Food;
+    public string[] Weather;
 }
 
 [System.Serializable]
