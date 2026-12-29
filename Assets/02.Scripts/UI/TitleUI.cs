@@ -1,4 +1,5 @@
 ﻿using Cysharp.Threading.Tasks;
+using System.Net;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -41,9 +42,11 @@ public class TitleUI : ViewBase
                 UIManager.Inst.CloseTitleUI();
                 return;
             }
-
-            PlayerPrefs.DeleteKey("JWT_TOKEN");
-            PlayerPrefs.Save();
+            else
+            {
+                PlayerPrefs.DeleteKey("JWT_TOKEN");
+                PlayerPrefs.Save();
+            }
         }
 
         LoginUI login = UIManager.Inst.OpenLoginUI();

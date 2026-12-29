@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 [Serializable]
 public class UserData
@@ -9,6 +10,13 @@ public class UserData
     public string token;
     public double latitude;
     public double longitude;
+}
+
+[Serializable]
+public class CookingFoodData
+{
+    public string userID;
+    public string foodID;
 }
 
 [Serializable]
@@ -41,8 +49,30 @@ public class LocationData
     public double longitude;
 }
 
-[System.Serializable]
+[Serializable]
 public class LocationSessionData
 {
     public string token;
+}
+
+[Serializable]
+public class Collection
+{
+    public string userID;
+    public string foodID;
+}
+
+[Serializable]
+public class UnlockCountry
+{
+    public long unlockUID;
+    public string userID;
+    public string countryID;
+    public string unlockTime;
+}
+
+[Serializable]
+public class UnlockCountryList
+{
+    public List<UnlockCountry> items;
 }

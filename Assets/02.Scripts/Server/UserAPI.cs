@@ -79,7 +79,9 @@ public class UserAPI : MonoBehaviour
 
             request.SetRequestHeader("Content-Type", "application/json");
 
-            await request.SendWebRequest().ToUniTask();
+            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
+
+            await UniTask.WaitUntil(() => operation.isDone);
 
             if (request.result != UnityWebRequest.Result.Success || request.responseCode < 200 || request.responseCode >= 300)
             {

@@ -43,4 +43,27 @@ public class TimerAPI : MonoBehaviour
             return long.Parse(request.downloadHandler.text);
         }
     }
+
+    public async UniTask<long> GetCookingTimer(UserData user)
+    {
+        using (UnityWebRequest request = new UnityWebRequest(BaseURL + $"cooking/{user.userID}", "GET"))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
+            await UniTask.WaitUntil(() => operation.isDone);
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                return -1;
+            }
+
+            if (long.TryParse(request.downloadHandler.text, out long duration))
+            {
+                return duration;
+            }
+
+            return -1;
+        }
+    }
 }

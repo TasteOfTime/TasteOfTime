@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
-using static GameData;
 
 public class GameDataManager : SingletonBase<GameDataManager>
 {
@@ -22,6 +21,8 @@ public class GameDataManager : SingletonBase<GameDataManager>
     public void LoadAllData()
     {
         LoadData<FoodData>("Food");
+        LoadData<CountryData>("Country");
+        LoadData<CookingData>("Cooking");
     }
 
     private void LoadData<T>(string table) where T : GameDataBase

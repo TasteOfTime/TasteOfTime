@@ -28,7 +28,7 @@ public class SettingUI : ViewBase
 
         Button_Close.onClick.AddListener(() => OnClickClose().Forget());
         Button_Reset.onClick.AddListener(OnClickReset);
-        Button_Logout.onClick.AddListener(OnClickLogout);
+        Button_Logout.onClick.AddListener(() => OnClickLogout().Forget());
 
         Slider_BGM.onValueChanged.AddListener(OnChangeBGM);
         Slider_SFX.onValueChanged.AddListener(OnChangeSFX);
@@ -64,8 +64,16 @@ public class SettingUI : ViewBase
         UIManager.Inst.CloseSettingUI();
     }
 
-    private void OnClickLogout()
+    private async UniTask OnClickLogout()
     {
+        PlayerPrefs.DeleteKey("JWT_TOKEN");
+        PlayerPrefs.SetInt("AutoLogin", 0);
+        PlayerPrefs.Save();
+
+        TitleUI title = UIManager.Inst.OpenTitleUI();
+        title.gameObject.SetActive(false);
+
+        await PanelSwitcher.SwitchTo(title.GetPanelSlide(), Vector2.right, Vector2.right);
         UIManager.Inst.CloseSettingUI();
     }
 
