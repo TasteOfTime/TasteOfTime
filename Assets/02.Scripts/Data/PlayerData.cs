@@ -10,6 +10,7 @@ public class UserData
     public string token;
     public double latitude;
     public double longitude;
+    public string profile;
 }
 
 [Serializable]

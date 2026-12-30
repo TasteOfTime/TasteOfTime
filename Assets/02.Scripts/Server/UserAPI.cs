@@ -98,9 +98,45 @@ public class UserAPI : MonoBehaviour
         }
     }
 
+    public async UniTask<string> GetProfile(UserData user)
+    {
+        string url = BaseURL + "profile/" + UnityWebRequest.EscapeURL(user.userID);
+
+        using (UnityWebRequest request = UnityWebRequest.Get(url))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            var operation = request.SendWebRequest();
+            await UniTask.WaitUntil(() => operation.isDone);
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                return null;
+            }
+
+            string profile = request.downloadHandler.text;
+
+            return string.IsNullOrWhiteSpace(profile) ? null : profile;
+        }
+    }
+
     public async UniTask<long> UpdateUser(UserData user, string nickname)
     {
         string url = BaseURL + UnityWebRequest.EscapeURL(user.userID) + "?nickname=" + UnityWebRequest.EscapeURL(nickname);
+
+        using (UnityWebRequest request = new UnityWebRequest(url, "PUT"))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            await request.SendWebRequest().ToUniTask();
+
+            return request.responseCode;
+        }
+    }
+
+    public async UniTask<long> UpdateProfile(UserData user, string profile)
+    {
+        string url = BaseURL + "profile/" + UnityWebRequest.EscapeURL(user.userID) + "?profile=" + UnityWebRequest.EscapeURL(profile);
 
         using (UnityWebRequest request = new UnityWebRequest(url, "PUT"))
         {

@@ -1,9 +1,9 @@
 ﻿using Cysharp.Threading.Tasks;
 using TMPro;
+using UnityEditor.AddressableAssets.GUI;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
-using static UnityEditor.FilePathAttribute;
 
 public class MyPageUI : UIBase
 {
@@ -50,6 +50,7 @@ public class MyPageUI : UIBase
     private void OnEnable()
     {
         Text_Nickname.text = _userData.nickname;
+        SetProfileImage().Forget();
     }
 
     private async UniTask OnClickHome()
@@ -63,7 +64,8 @@ public class MyPageUI : UIBase
 
     private void OnClickProfile()
     {
-
+        UIManager.Inst.OpenProfileUI();
+        UIManager.Inst.CloseMyPageUI();
     }
 
     private async UniTask OnClickLocation()
@@ -120,6 +122,20 @@ public class MyPageUI : UIBase
         PlayerPrefs.Save();
 
         UIManager.Inst.CloseMyPageUI();
+    }
+
+    private async UniTask SetProfileImage()
+    {
+        string profile =  await _userAPI.GetProfile(_userData);
+
+        if (profile == null)
+        {
+            Button_Profile.image.sprite = await ResourceManager.Inst.LoadSprite("Sprite/Button[Profile]");
+            return;
+        }
+
+        string country = GameDataManager.Inst.GetData<FoodData>(profile).Country;
+        Button_Profile.image.sprite = await ResourceManager.Inst.LoadSprite($"Sprite/Food/{country}[{profile}]");
     }
 
     public PanelSlide GetPanelSlide()

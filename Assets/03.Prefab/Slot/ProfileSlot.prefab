@@ -338,5 +338,6 @@ MonoBehaviour:
   Sprite_Select: {fileID: -1527579438, guid: 086746d401e55984d84631d5a3952d17, type: 3}
   Sprite_Deselect: {fileID: 130652312, guid: 4c941dd79eb5d51488b06a55adaef2be, type: 3}
   Image_Background: {fileID: 9087942372511282634}
+  Image_Food: {fileID: 5965765699533035866}
   Image_Mask: {fileID: 6244990590759351701}
   Button_Select: {fileID: 2836501573841160164}
