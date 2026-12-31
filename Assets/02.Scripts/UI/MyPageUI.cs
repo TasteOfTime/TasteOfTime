@@ -25,6 +25,7 @@ public class MyPageUI : UIBase
     [SerializeField] private TMP_Dropdown Dropdown_Date;
 
     [Header("Type")]
+    [SerializeField] private TextMeshProUGUI Text_Total;
     [SerializeField] private TextMeshProUGUI Text_Study;
     [SerializeField] private Image Image_Study;
     [SerializeField] private TextMeshProUGUI Text_Read;
@@ -197,12 +198,21 @@ public class MyPageUI : UIBase
         Text_Work.text = FormatDuration(_statisticData.work);
         Text_Break.text = FormatDuration(_statisticData.breakTime);
 
+
+        long attendance = await _timerAPI.GetAttendanceCount(_userData, _selectPeriod);
+
+        if (attendance >= 0)
+        {
+            Text_Attendance.text = $"여행 {attendance}일차";
+        }
+
         UpdateStatisticImage();
     }
 
     private void UpdateStatisticImage()
     {
         long total = _statisticData.study + _statisticData.read + _statisticData.work + _statisticData.breakTime;
+        Text_Total.text = FormatDuration(total);
 
         if (total <= 0)
         {
