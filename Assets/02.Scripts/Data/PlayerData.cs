@@ -37,6 +37,15 @@ public class TimerData
 }
 
 [Serializable]
+public class TimerStatisticData
+{
+    public long study;
+    public long read;
+    public long work;
+    public long breakTime;
+}
+
+[Serializable]
 public class WeatherData
 {
     public string weather;

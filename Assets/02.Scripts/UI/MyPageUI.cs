@@ -1,6 +1,8 @@
 ﻿using Cysharp.Threading.Tasks;
+using NUnit.Framework;
+using System;
+using System.Collections.Generic;
 using TMPro;
-using UnityEditor.AddressableAssets.GUI;
 using UnityEngine;
 using UnityEngine.Networking;
 using UnityEngine.UI;
@@ -34,6 +36,10 @@ public class MyPageUI : UIBase
 
     private UserAPI _userAPI;
     private UserData _userData;
+    private TimerAPI _timerAPI;
+
+    private TimerStatisticData _statisticData;
+    private string _selectPeriod;
 
     private void Awake()
     {
@@ -45,12 +51,15 @@ public class MyPageUI : UIBase
 
         _userAPI = ServiceManager.Inst.GetUserAPI();
         _userData = ServiceManager.Inst.GetUserData();
+        _timerAPI = ServiceManager.Inst.GetTimerAPI();
     }
 
     private void OnEnable()
     {
         Text_Nickname.text = _userData.nickname;
         SetProfileImage().Forget();
+
+        InitStatic().Forget();
     }
 
     private async UniTask OnClickHome()
@@ -122,6 +131,100 @@ public class MyPageUI : UIBase
         PlayerPrefs.Save();
 
         UIManager.Inst.CloseMyPageUI();
+    }
+
+    private async UniTask InitStatic()
+    {
+        SetDropdown();
+        await UpdateStatistic();
+    }
+
+    private void SetDropdown()
+    {
+        Dropdown_Date.ClearOptions();
+
+        var options = new List<TMP_Dropdown.OptionData>();
+
+        options.Add(new TMP_Dropdown.OptionData("전체"));
+
+        DateTime current = DateTime.Now;
+
+        for (int i = 0; i < 12; i++)
+        {
+            DateTime date = current.AddMonths(-i);
+
+            options.Add(new TMP_Dropdown.OptionData($"{date.Year}년 {date.Month}월"));
+        }
+
+        Dropdown_Date.AddOptions(options);
+
+        Dropdown_Date.onValueChanged.RemoveListener(OnChangeDate);
+        Dropdown_Date.onValueChanged.AddListener(OnChangeDate);
+
+        Dropdown_Date.value = 0;
+        Dropdown_Date.RefreshShownValue();
+
+        _selectPeriod = "all";
+    }
+
+    private void OnChangeDate(int index)
+    {
+        if (index == 0)
+        {
+            _selectPeriod = "all";
+        }
+        else
+        {
+            DateTime date = DateTime.Now.AddMonths(-(index - 1));
+
+            _selectPeriod = date.ToString("yyyy-MM");
+        }
+
+        UpdateStatistic().Forget();
+    }
+
+    private async UniTask UpdateStatistic()
+    {
+        _statisticData = await _timerAPI.GetStatistics(_userData, _selectPeriod);
+
+        if (_statisticData == null)
+        {
+            return;
+        }
+
+        Text_Study.text = FormatDuration(_statisticData.study);
+        Text_Read.text = FormatDuration(_statisticData.read);
+        Text_Work.text = FormatDuration(_statisticData.work);
+        Text_Break.text = FormatDuration(_statisticData.breakTime);
+
+        UpdateStatisticImage();
+    }
+
+    private void UpdateStatisticImage()
+    {
+        long total = _statisticData.study + _statisticData.read + _statisticData.work + _statisticData.breakTime;
+
+        if (total <= 0)
+        {
+            Image_Study.fillAmount = 0;
+            Image_Read.fillAmount = 0;
+            Image_Work.fillAmount = 0;
+            Image_Break.fillAmount = 0;
+            return;
+        }
+
+        Image_Study.fillAmount = (float)_statisticData.study / total;
+        Image_Read.fillAmount = (float)_statisticData.read / total;
+        Image_Work.fillAmount = (float)_statisticData.work / total;
+        Image_Break.fillAmount = (float)_statisticData.breakTime / total;
+    }
+
+    private string FormatDuration(long seconds)
+    {
+        long hours = seconds / 3600;
+        long minutes = (seconds % 3600) / 60;
+
+        return $"{hours}시간 {minutes}분";
     }
 
     private async UniTask SetProfileImage()

@@ -66,4 +66,24 @@ public class TimerAPI : MonoBehaviour
             return -1;
         }
     }
+
+    public async UniTask<TimerStatisticData> GetStatistics(UserData user, string period)
+    {
+        string url = BaseURL + $"statistics/{UnityWebRequest.EscapeURL(user.userID)}" + $"?period={UnityWebRequest.EscapeURL(period)}";
+
+        using (UnityWebRequest request = UnityWebRequest.Get(url))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            var operation = request.SendWebRequest();
+            await UniTask.WaitUntil(() => operation.isDone);
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                return null;
+            }
+
+            return JsonUtility.FromJson<TimerStatisticData>(request.downloadHandler.text);
+        }
+    }
 }
