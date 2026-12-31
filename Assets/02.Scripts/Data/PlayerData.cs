@@ -10,6 +10,7 @@ public class UserData
     public string token;
     public double latitude;
     public double longitude;
+    public string profile;
 }
 
 [Serializable]
@@ -33,6 +34,15 @@ public class TimerData
     public int duration;
     public string start;
     public string end;
+}
+
+[Serializable]
+public class TimerStatisticData
+{
+    public long study;
+    public long read;
+    public long work;
+    public long breakTime;
 }
 
 [Serializable]

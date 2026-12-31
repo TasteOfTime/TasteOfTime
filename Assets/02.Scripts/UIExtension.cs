@@ -17,7 +17,8 @@ public enum UIType
     InfoUI,
     MyPageUI,
     NicknameUI,
-    DictionaryUI
+    DictionaryUI,
+    ProfileUI
 }
 
 public static class UIExtension
@@ -156,6 +157,16 @@ public static class UIExtension
     public static void CloseNicknameUI(this UIManager uiManager)
     {
         uiManager.CloseUI(UIRoot.Popup, UIType.NicknameUI);
+    }
+
+    public static void OpenProfileUI(this UIManager uiManager)
+    {
+        uiManager.OpenUI(UIRoot.Popup, UIType.ProfileUI);
+    }
+
+    public static void CloseProfileUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Popup, UIType.ProfileUI);
     }
 
     public static DictionaryUI OpenDictionaryUI(this UIManager uiManager)
