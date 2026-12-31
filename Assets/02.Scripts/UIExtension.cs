@@ -18,7 +18,8 @@ public enum UIType
     MyPageUI,
     NicknameUI,
     DictionaryUI,
-    ProfileUI
+    ProfileUI,
+    FriendUI
 }
 
 public static class UIExtension
@@ -184,5 +185,22 @@ public static class UIExtension
     public static void CloseDictionaryUI(this UIManager uiManager)
     {
         uiManager.CloseUI(UIRoot.Full, UIType.DictionaryUI);
+    }
+
+    public static FriendUI OpenFriendUI(this UIManager uiManager)
+    {
+        UIBase uiBase = uiManager.OpenUI(UIRoot.Main, UIType.FriendUI);
+
+        if (uiBase is FriendUI friendUI)
+        {
+            return friendUI;
+        }
+
+        return null;
+    }
+
+    public static void CloseFriendUI(this UIManager uiManager)
+    {
+        uiManager.CloseUI(UIRoot.Main, UIType.FriendUI);
     }
 }
