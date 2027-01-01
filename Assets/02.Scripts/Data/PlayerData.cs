@@ -86,3 +86,10 @@ public class UnlockCountryList
 {
     public List<UnlockCountry> items;
 }
+
+[Serializable]
+public class FriendData
+{
+    public string userID;
+    public string nickname;
+}

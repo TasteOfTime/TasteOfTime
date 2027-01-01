@@ -8,6 +8,7 @@ public class FriendApplication : MonoBehaviour
     [SerializeField] private TextMeshProUGUI Text_Nickname;
     [SerializeField] private TextMeshProUGUI Text_State;
     [SerializeField] private Button Button_Accept;
+    [SerializeField] private Button Button_Reject;
 
     private void Awake()
     {
