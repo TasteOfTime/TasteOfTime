@@ -1,5 +1,4 @@
 ﻿using Cysharp.Threading.Tasks;
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -7,13 +6,6 @@ using UnityEngine.Networking;
 public class FriendAPI : MonoBehaviour
 {
     private const string BaseURL = "http://localhost:8080/api/friend/";
-
-    public async UniTask<List<FriendData>> SearchUser(string nickkname)
-    {
-        string url = BaseURL + "search?nickname=" + UnityWebRequest.EscapeURL(nickkname);
-
-        return await SendRequest<List<FriendData>>(url, "GET");
-    }
 
     public async UniTask<long> SendFriendRequest(string userID, string friendID)
     {
@@ -25,22 +17,19 @@ public class FriendAPI : MonoBehaviour
     public async UniTask<List<FriendData>> GetFriendRequestList(string userID)
     {
         string url = BaseURL + "requests/" + UnityWebRequest.EscapeURL(userID);
-
-        return await SendRequest<List<FriendData>>(url, "GET");
+        return await SendFriendListRequest(url);
     }
 
-    public async UniTask<long> RespondFriendRequest(string userID, string friendID, bool accept)
+    public async UniTask<List<FriendData>> GetSentFriendRequestList(string userID)
     {
-        string url = BaseURL + "respond?userID=" + UnityWebRequest.EscapeURL(userID) + "&friendID=" + UnityWebRequest.EscapeURL(friendID) + "&accept=" + accept.ToString().ToLower();
-
-        return await SendStatusRequest(url, "POST");
+        string url = BaseURL + "sent-requests/" + UnityWebRequest.EscapeURL(userID);
+        return await SendFriendListRequest(url);
     }
 
     public async UniTask<List<FriendData>> GetFriendList(string userID)
     {
         string url = BaseURL + "list/" + UnityWebRequest.EscapeURL(userID);
-
-        return await SendRequest<List<FriendData>>(url, "GET");
+        return await SendFriendListRequest(url);
     }
 
     public async UniTask<long> DeleteFriend(string userID, string friendID)
@@ -50,24 +39,11 @@ public class FriendAPI : MonoBehaviour
         return await SendStatusRequest(url, "DELETE");
     }
 
-    private async UniTask<T> SendRequest<T>(string url, string method)
+    public async UniTask<long> RespondFriendRequest(string userID, string friendID, bool accept)
     {
-        using (UnityWebRequest request = new UnityWebRequest(url, method))
-        {
-            request.downloadHandler = new DownloadHandlerBuffer();
-            request.SetRequestHeader("Content-Type", "application/json");
+        string url = BaseURL + "respond?userID=" + UnityWebRequest.EscapeURL(userID) + "&friendID=" + UnityWebRequest.EscapeURL(friendID) + "&accept=" + accept.ToString().ToLower();
 
-            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
-            await UniTask.WaitUntil(() => operation.isDone);
-
-            if (request.result != UnityWebRequest.Result.Success)
-            {
-                return default;
-            }
-
-            string jsonResponse = request.downloadHandler.text;
-            return JsonUtility.FromJson<T>(jsonResponse);
-        }
+        return await SendStatusRequest(url, "POST");
     }
 
     private async UniTask<long> SendStatusRequest(string url, string method)
@@ -81,6 +57,29 @@ public class FriendAPI : MonoBehaviour
             await UniTask.WaitUntil(() => operation.isDone);
 
             return request.responseCode;
+        }
+    }
+
+    private async UniTask<List<FriendData>> SendFriendListRequest(string url)
+    {
+        using (UnityWebRequest request = UnityWebRequest.Get(url))
+        {
+            request.downloadHandler = new DownloadHandlerBuffer();
+
+            UnityWebRequestAsyncOperation operation = request.SendWebRequest();
+            await UniTask.WaitUntil(() => operation.isDone);
+
+            if (request.result != UnityWebRequest.Result.Success)
+            {
+                return null;
+            }
+
+            string jsonResponse = request.downloadHandler.text;
+            string wrappedJson = "{\"items\":" + jsonResponse + "}";
+
+            FriendDataList result = JsonUtility.FromJson<FriendDataList>(wrappedJson);
+
+            return new List<FriendData>(result.items);
         }
     }
 }

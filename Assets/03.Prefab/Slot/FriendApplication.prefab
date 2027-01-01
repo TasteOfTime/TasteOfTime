@@ -482,6 +482,7 @@ MonoBehaviour:
   Text_Nickname: {fileID: 8410726462179793059}
   Text_State: {fileID: 584927440078199945}
   Button_Accept: {fileID: 2222724185752249468}
+  Button_Reject: {fileID: 7078122527123491654}
 --- !u!1 &4579353159209062409
 GameObject:
   m_ObjectHideFlags: 0

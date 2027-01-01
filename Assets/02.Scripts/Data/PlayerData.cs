@@ -92,4 +92,11 @@ public class FriendData
 {
     public string userID;
     public string nickname;
+    public string profile;
+}
+
+[System.Serializable]
+public class FriendDataList
+{
+    public FriendData[] items;
 }

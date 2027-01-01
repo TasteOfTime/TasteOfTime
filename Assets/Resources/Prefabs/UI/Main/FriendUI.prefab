@@ -1379,8 +1379,8 @@ MonoBehaviour:
   Prefab_Slot: {fileID: 1390407395394854169, guid: df5e59ee7a0d3434ca1d86bf534f6d82, type: 3}
   Parent_Application: {fileID: 7023818964152632387}
   Parent_Slot: {fileID: 7896383550401969095}
-  InputField_Nickname: {fileID: 0}
-  Button_Submit: {fileID: 0}
+  InputField_UserID: {fileID: 8240152549911385908}
+  Button_Submit: {fileID: 4392234200134690685}
   Button_Home: {fileID: 8137818034968262758}
 --- !u!1 &6135254284085850458
 GameObject:
